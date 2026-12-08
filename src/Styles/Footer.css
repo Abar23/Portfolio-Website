@@ -3,6 +3,13 @@
     margin: 0 auto;
 }
 
+@media screen and (max-width: 768px) {
+    .footer-container-inner {
+        max-width: 100%;
+        padding: 0 20px;
+    }
+}
+
 .footer {
     height: 40px;
     display: flex;
