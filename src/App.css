@@ -16,14 +16,21 @@
     --color-pastel-red: rgb(210, 100, 102);
 }
 
+/*
+ * Breakpoints (use these consistently in every stylesheet):
+ *   small phone  max-width: 480px
+ *   phone/tablet max-width: 768px
+ *   tablet/nav   max-width: 1024px
+ */
+
 * {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
-    scroll-behavior: smooth;
 }
 
 html {
+    scroll-behavior: smooth;
     font-size: 100%;
     -webkit-text-size-adjust: 100%;
     -ms-text-size-adjust: 100%;
@@ -107,17 +114,18 @@ h1, h2, h3, h4, h5, p {
     color: var(--color-white);
 }
 
+/* Fluid type: scales with viewport, capped at the original desktop sizes. */
 p, li {
-    font-size: 20px;
+    font-size: clamp(1rem, 0.9rem + 0.5vw, 1.25rem);
 }
 
 .section-title h2 {
-    font-size: 44px;
+    font-size: clamp(1.75rem, 1.2rem + 2.5vw, 2.75rem);
     text-align: center;
 }
 
 .section-title h3 {
-    font-size: 30px;
+    font-size: clamp(1.375rem, 1.1rem + 1.2vw, 1.875rem);
 }
 
 .section-description {
@@ -170,7 +178,30 @@ p, li {
 }
 
 @media screen and (max-width: 1024px) {
+    .container-inner,
+    .container-inner-no-padding {
+        max-width: 90%;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .container-inner,
+    .container-inner-no-padding {
+        max-width: 100%;
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
     .container-inner {
-        /* max-width: 85%; */
+        padding-top: 40px;
+        padding-bottom: 40px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .container-inner,
+    .container-inner-no-padding {
+        padding-left: 16px;
+        padding-right: 16px;
     }
 }

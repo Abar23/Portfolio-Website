@@ -33,20 +33,20 @@ export const Navbar = (props) => {
         props.setViewingResume(true);
     }
 
-    const handleHomeViewTransition = (event) => {
-        homeViewTransition(event);
+    // The target section is passed explicitly. Reading it from the clicked
+    // element's text crashed when the tap landed on an icon or wrapper div.
+    const handleHomeViewTransition = (section) => {
+        homeViewTransition(section);
     }
 
-    const handleMobileHomeViewTransition = (event) => {
-        homeViewTransition(event);
+    const handleMobileHomeViewTransition = (section) => {
+        homeViewTransition(section);
         handleMobileToggle();
     }
 
-    const homeViewTransition = (event) => {
+    const homeViewTransition = (section) => {
         props.setViewingResume(false);
-        props.setElementScrollData({
-            element: event.target.childNodes[0].data.toLowerCase()
-        });
+        props.setElementScrollData({ element: section });
         window.document.body.style.overflow = "auto";
     }
 
@@ -124,23 +124,23 @@ export const Navbar = (props) => {
                             }
                             {props.viewingResume &&
                                 (<>
-                                    <RouterLink to='/' className='p-nav-link-text' onClick={handleHomeViewTransition}>
+                                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleHomeViewTransition("home")}>
                                         <li className='homeNavLink underline'>
                                             Home
                                         </li>
                                     </RouterLink>
-                                    <RouterLink to='/' className='p-nav-link-text' onClick={handleHomeViewTransition}>
+                                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleHomeViewTransition("about")}>
                                         <li className=' aboutNavLink underline'>
                                             About
                                         </li>
                                     </RouterLink>
-                                    <RouterLink to='/' className='p-nav-link-text' onClick={handleHomeViewTransition}>
+                                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleHomeViewTransition("projects")}>
                                         <li className='projectsNavLink underline'>
                                             Projects
                                         </li>
                                     </RouterLink>
-                                    <RouterLink to='/' className='p-nav-link-text' onClick={handleHomeViewTransition}>
-                                        <li className='ContactNavLink underline'>
+                                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleHomeViewTransition("contact")}>
+                                        <li className='contactNavLink underline'>
                                             Contact
                                         </li>
                                     </RouterLink>
@@ -161,7 +161,7 @@ export const Navbar = (props) => {
                     <Hamburger size={27} color='var(--color-white)' easing="ease" duration={0.85} toggled={mobileNavbar} onToggle={handleMobileToggle} />
                 </div>
                 <div className='navbar-smallscreen-overlay hide'>
-                    <RouterLink to='/' className='p-nav-link-text' onClick={handleMobileHomeViewTransition}>
+                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("home")}>
                         <div className='navbar-smallscreen-logo'>
                             <h3 className='navbar-logo-name'>Anthony Bartholomew</h3>
                             <h5 className='navbar-logo-subtext'>Full Stack, Graphics, Game Programmer</h5>
@@ -206,7 +206,7 @@ export const Navbar = (props) => {
                         )}
                         {props.viewingResume && (
                             <>
-                                <RouterLink to='/' className='p-nav-link-text' onClick={handleMobileHomeViewTransition}>
+                                <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("home")}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text homeNavLink-Mobile'>
                                             <AiFillHome />
@@ -214,7 +214,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </RouterLink>
-                                <RouterLink to='/' className='p-nav-link-text' onClick={handleMobileHomeViewTransition}>
+                                <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("about")}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text aboutNavLink-Mobile'>
                                             <BsPersonFill />
@@ -222,7 +222,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </RouterLink>
-                                <RouterLink to='/' className='p-nav-link-text' onClick={handleMobileHomeViewTransition}>
+                                <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("projects")}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text projectsNavLink-Mobile'>
                                             <BsFillBriefcaseFill />
@@ -230,7 +230,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </RouterLink>
-                                <RouterLink to='/' className='p-nav-link-text' onClick={handleMobileHomeViewTransition}>
+                                <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("contact")}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text contactNavLink-Mobile'>
                                             <GrMail />
