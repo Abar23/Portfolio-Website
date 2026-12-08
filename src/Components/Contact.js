@@ -1,5 +1,5 @@
 import React from 'react'
-import { BsFillPhoneFill, BsLinkedin, BsGithub } from 'react-icons/bs';
+import { BsLinkedin, BsGithub } from 'react-icons/bs';
 import { MdLocationPin } from 'react-icons/md';
 import { GrMail } from 'react-icons/gr';
 import '../Styles/Contact.css';
@@ -21,16 +21,7 @@ export const Contact = React.forwardRef((props, refs) => {
                             </div>
                             <div className='contact-info'>
                                 <h1>Email</h1>
-                                <p>abar15.abb@gmail.com</p>
-                            </div>
-                        </div>
-                        <div className='contact-section'>
-                            <div className='contact-icon-container'>
-                                <BsFillPhoneFill className='contact-icon' />
-                            </div>
-                            <div className='contact-info'>
-                                <h1>Phone</h1>
-                                <p>+1 614-593-2924</p>
+                                <p><a href='mailto:abar15.abb@gmail.com'>abar15.abb@gmail.com</a></p>
                             </div>
                         </div>
                         <div className='contact-section'>
@@ -47,12 +38,12 @@ export const Contact = React.forwardRef((props, refs) => {
                 <br />
                 <div className='contact-socials'>
                     <div>
-                        <a href='https://www.linkedin.com/in/anthony-bartholomew/'>
+                        <a href='https://www.linkedin.com/in/anthony-bartholomew/' aria-label='LinkedIn'>
                             <BsLinkedin className='contact-socials-icon'/>
                         </a>
                     </div>
                     <div>
-                        <a href='https://github.com/Abar23'>
+                        <a href='https://github.com/Abar23' aria-label='GitHub'>
                             <BsGithub className='contact-socials-icon'/>
                         </a>
                     </div>

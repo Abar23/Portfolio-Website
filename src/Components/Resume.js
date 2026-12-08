@@ -290,14 +290,12 @@ export const Resume = (props) => {
                     </fieldset>
                 </div>
                 <div className='resume-download'>
-                    <button className='resume-download-button'>
-                        <a href={Documents.resume} rel='noopener noreferrer' target='_blank'>
-                            <div className='resume-download-button-contents'>
-                                <VscFilePdf />
-                                <span>Download Resume</span>
-                            </div>
-                        </a>
-                    </button>
+                    <a className='resume-download-button' href={Documents.resume} rel='noopener noreferrer' target='_blank'>
+                        <div className='resume-download-button-contents'>
+                            <VscFilePdf />
+                            <span>Download Resume</span>
+                        </div>
+                    </a>
                 </div>
                 </div>
             </div>

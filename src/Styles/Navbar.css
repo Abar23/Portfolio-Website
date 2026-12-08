@@ -39,9 +39,11 @@
     border-bottom: 4px solid transparent;
 }
 
-.navbar-links li:hover {
-    color: var(--color-white);
-    transition: .5s ease-in;
+@media (hover: hover) {
+    .navbar-links li:hover {
+        color: var(--color-white);
+        transition: .5s ease-in;
+    }
 }
 
 .activeClass {
@@ -157,18 +159,22 @@
     align-items: center;
 }
 
-.navbar-smallscreen-overlay-icon-text:hover span {
-    color: var(--color-white);
-    transition: .5s ease-out;
+@media (hover: hover) {
+    .navbar-smallscreen-overlay-icon-text:hover span {
+        color: var(--color-white);
+        transition: .5s ease-out;
+    }
 }
 
 .navbar-smallscreen-overlay-icon-text span {
     transition: .5s ease-out;
 }
 
-.navbar-smallscreen-overlay-icon-text:hover svg {
-    color: var(--color-light-blue);
-    transition: .5s ease-out;
+@media (hover: hover) {
+    .navbar-smallscreen-overlay-icon-text:hover svg {
+        color: var(--color-light-blue);
+        transition: .5s ease-out;
+    }
 }
 
 .navbar-smallscreen-overlay-icon-text svg {
@@ -196,9 +202,11 @@
     transition: .5s ease-out;
 }
 
-.navbar-smallscreen-overlay-socials a:hover {
-    color: var(--color-light-blue);
-    transition: .5s ease-out;
+@media (hover: hover) {
+    .navbar-smallscreen-overlay-socials a:hover {
+        color: var(--color-light-blue);
+        transition: .5s ease-out;
+    }
 }
 
 @media screen and (min-width: 1025px) {
@@ -245,5 +253,12 @@
 @media screen and (max-width: 480px) {
     .navbar-header-inner {
         padding-left: 16px;
+    }
+}
+
+/* Keep the roles on one line on the narrowest phones (320px) */
+@media screen and (max-width: 359px) {
+    .navbar-logo-subtext {
+        font-size: 11px;
     }
 }
