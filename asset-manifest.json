@@ -1,24 +1,24 @@
 {
   "files": {
-    "main.css": "/static/css/main.df2efd01.css",
-    "main.js": "/static/js/main.3a301d28.js",
-    "static/media/Ray Trace Image.png": "/static/media/Ray Trace Image.2468c84ebecd59dbf639.png",
-    "static/media/Professional Photo.png": "/static/media/Professional Photo.c53bb3e54634ad910826.png",
-    "static/media/MandelBulb.png": "/static/media/MandelBulb.9d6c75bd95a2b73e0289.png",
-    "static/media/Rocket Racing.jpg": "/static/media/Rocket Racing.202b2ddb127469575502.jpg",
+    "main.css": "/static/css/main.7be4290b.css",
+    "main.js": "/static/js/main.2a573605.js",
     "static/media/Resume of Anthony Bartholomew.pdf": "/static/media/Resume of Anthony Bartholomew.f240dbdb68c47cf1820a.pdf",
-    "static/media/Boids Birds.png": "/static/media/Boids Birds.8381e4eec1d9d6d6b52e.png",
-    "static/media/Animation Project.png": "/static/media/Animation Project.eba8b5665302610673f0.png",
-    "static/media/OpenGL Coursework.png": "/static/media/OpenGL Coursework.34c160bfc8723afe98f1.png",
-    "static/media/Dungeons Of Avarice.png": "/static/media/Dungeons Of Avarice.47d3f9ca725541b44779.png",
-    "static/media/Dodge Brawl.png": "/static/media/Dodge Brawl.200c7dc8e65eb1a2c834.png",
-    "static/media/Portal Mario.png": "/static/media/Portal Mario.96913ab85d286016589e.png",
+    "static/media/Professional Photo.webp": "/static/media/Professional Photo.2f6f94e608c6e20046f2.webp",
+    "static/media/Rocket Racing.webp": "/static/media/Rocket Racing.cdfe9d0d048cfd4beca0.webp",
+    "static/media/Animation Project.webp": "/static/media/Animation Project.eb9ee4bf830f06ecf2d1.webp",
+    "static/media/Dodge Brawl.webp": "/static/media/Dodge Brawl.47e2709a64ca5c78458f.webp",
+    "static/media/Boids Birds.webp": "/static/media/Boids Birds.2b0cfdd02cd73bf14629.webp",
+    "static/media/OpenGL Coursework.webp": "/static/media/OpenGL Coursework.4c92195b03102d13d3e2.webp",
+    "static/media/Ray Trace Image.webp": "/static/media/Ray Trace Image.e38e2b97d04491cd26b7.webp",
+    "static/media/Dungeons Of Avarice.webp": "/static/media/Dungeons Of Avarice.858dcea0e6bb3c0085cd.webp",
+    "static/media/MandelBulb.webp": "/static/media/MandelBulb.257f2c306000d8fb507f.webp",
+    "static/media/Portal Mario.webp": "/static/media/Portal Mario.161ec97e8046a224cbba.webp",
     "index.html": "/index.html",
-    "main.df2efd01.css.map": "/static/css/main.df2efd01.css.map",
-    "main.3a301d28.js.map": "/static/js/main.3a301d28.js.map"
+    "main.7be4290b.css.map": "/static/css/main.7be4290b.css.map",
+    "main.2a573605.js.map": "/static/js/main.2a573605.js.map"
   },
   "entrypoints": [
-    "static/css/main.df2efd01.css",
-    "static/js/main.3a301d28.js"
+    "static/css/main.7be4290b.css",
+    "static/js/main.2a573605.js"
   ]
 }
