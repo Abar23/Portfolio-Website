@@ -249,12 +249,12 @@ export const Navbar = (props) => {
                     </ul>
                     <ul className='navbar-smallscreen-overlay-socials'>
                         <li className='no-highlight'>
-                            <a href='https://www.linkedin.com/in/anthony-bartholomew/' onClick={handleMobileToggle}>
+                            <a href='https://www.linkedin.com/in/anthony-bartholomew/' aria-label='LinkedIn' onClick={handleMobileToggle}>
                                 <BsLinkedin />
                             </a>
                         </li>
                         <li className='no-highlight'>
-                            <a href='https://github.com/Abar23' onClick={handleMobileToggle}>
+                            <a href='https://github.com/Abar23' aria-label='GitHub' onClick={handleMobileToggle}>
                                 <BsGithub />
                             </a>
                         </li>

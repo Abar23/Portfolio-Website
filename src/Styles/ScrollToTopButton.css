@@ -25,14 +25,18 @@
     color: var(--color-black);
 }
 
-.scroll-button-animate-show:hover {
-    opacity: 1;
-    background-color: var(--color-black);
-    transition: .2s ease-in;
+@media (hover: hover) {
+    .scroll-button-animate-show:hover {
+        opacity: 1;
+        background-color: var(--color-black);
+        transition: .2s ease-in;
+    }
 }
 
-.scroll-button-animate-show:hover > svg{
-    color: var(--color-light-blue);
+@media (hover: hover) {
+    .scroll-button-animate-show:hover > svg{
+        color: var(--color-light-blue);
+    }
 }
 
 @media screen and (max-width: 1024px) {

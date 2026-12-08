@@ -53,6 +53,14 @@ a {
     color: inherit;
 }
 
+/* Hover effects only apply on devices with a real pointer (so they don't
+   stick after a tap); keyboard users get a visible focus ring instead. */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--color-light-blue);
+    outline-offset: 3px;
+}
+
 .no-highlight {
     -webkit-tap-highlight-color: transparent;
     -webkit-touch-callout: none;

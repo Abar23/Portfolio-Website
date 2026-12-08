@@ -33,13 +33,17 @@
     z-index: 1;
 }
 
-.postcard:hover {
-    border: 2px solid var(--color-light-blue);
-    cursor: default;
+@media (hover: hover) {
+    .postcard:hover {
+        border: 2px solid var(--color-light-blue);
+        cursor: default;
+    }
 }
 
-.postcard:hover img {
-    transform: scale(1.1);
+@media (hover: hover) {
+    .postcard:hover img {
+        transform: scale(1.1);
+    }
 }
 
 .postcard-image-container {

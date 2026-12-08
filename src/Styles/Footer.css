@@ -28,8 +28,11 @@
     }
 }
 
+/* Keep 12px on phones (9px was unreadable) and let the line wrap */
 @media screen and (max-width: 768px) {
-    .footer p {
-        font-size: 9px;
+    .footer {
+        height: auto;
+        min-height: 40px;
+        padding: 10px 0;
     }
 }
