@@ -14,6 +14,9 @@
     --color-pastel-orange: rgb(238, 158, 45);
     --color-pastel-green: rgb(158, 203, 145);
     --color-pastel-red: rgb(210, 100, 102);
+
+    /* Height of the mobile top bar (<=1024px), not counting its 1px borders */
+    --navbar-mobile-height: 64px;
 }
 
 /*

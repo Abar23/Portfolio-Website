@@ -8,8 +8,10 @@ export const MainPage = React.forwardRef((props, refs) => {
     useEffect(() => {
 
         function scrollToElementInstantly(ref) {
+            // Stop below the sticky header instead of hiding the section title under it.
+            const header = window.document.querySelector('.navbar-header');
             window.scrollTo({
-                top: ref.current.offsetTop,
+                top: ref.current.offsetTop - (header ? header.offsetHeight : 0),
                 left: 0,
                 behavior: 'instant'
             });

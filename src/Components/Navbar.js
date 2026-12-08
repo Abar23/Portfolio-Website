@@ -8,6 +8,10 @@ import { IoIosPaper } from 'react-icons/io';
 import { Link as RouterLink } from 'react-router-dom';
 import '../Styles/Navbar.css';
 
+// Mobile top bar height (--navbar-mobile-height) plus its 2px of borders,
+// so section links stop below the bar.
+const MOBILE_BAR_OFFSET = -66;
+
 export const Navbar = (props) => {
     const [mobileNavbar, setMobileNavbar] = useState(false);
 
@@ -161,16 +165,10 @@ export const Navbar = (props) => {
                     <Hamburger size={27} color='var(--color-white)' easing="ease" duration={0.85} toggled={mobileNavbar} onToggle={handleMobileToggle} />
                 </div>
                 <div className='navbar-smallscreen-overlay hide'>
-                    <RouterLink to='/' className='p-nav-link-text' onClick={() => handleMobileHomeViewTransition("home")}>
-                        <div className='navbar-smallscreen-logo'>
-                            <h3 className='navbar-logo-name'>Anthony Bartholomew</h3>
-                            <h5 className='navbar-logo-subtext'>Full Stack, Graphics, Game Programmer</h5>
-                        </div>
-                    </RouterLink>
                     <ul className='navbar-smallscreen-overlay-links p-nav-link-text'>
                         {!props.viewingResume && (
                             <>
-                                <Link to='home' spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
+                                <Link to='home' offset={MOBILE_BAR_OFFSET} spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text homeNavLink-Mobile'>
                                             <AiFillHome />
@@ -178,7 +176,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </Link>
-                                <Link to='about' spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
+                                <Link to='about' offset={MOBILE_BAR_OFFSET} spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text aboutNavLink-Mobile'>
                                             <BsPersonFill />
@@ -186,7 +184,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </Link>
-                                <Link to='projects' spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
+                                <Link to='projects' offset={MOBILE_BAR_OFFSET} spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text projectsNavLink-Mobile'>
                                             <BsFillBriefcaseFill />
@@ -194,7 +192,7 @@ export const Navbar = (props) => {
                                         </div>
                                     </li>
                                 </Link>
-                                <Link to='contact' spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
+                                <Link to='contact' offset={MOBILE_BAR_OFFSET} spy={true} smooth={true} duration={100} onClick={handleMobileToggle}>
                                     <li>
                                         <div className='navbar-smallscreen-overlay-icon-text contactNavLink-Mobile'>
                                             <GrMail />

@@ -79,6 +79,7 @@
 
 .navbar-smallscreen {
     position: absolute;
+    top: 0;
     right: 0;
 }
 
@@ -93,14 +94,10 @@
     border-radius: 50%;
 }
 
-.navbar-smallscreen-logo {
-    display: flex;
-    flex-direction: column;
-}
-
 .navbar-smallscreen-overlay {
-    width: 323px;
+    width: min(323px, 85vw);
     height: 100vh;
+    height: 100dvh; /* follows the mobile URL bar so the bottom links stay reachable */
     background: var(--color-light-grey);
     position: fixed;
     top: 0;
@@ -109,12 +106,22 @@
     overflow: hidden;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     padding-top: 60px;
     overflow: auto;
     padding-left: 23px;
     padding-bottom: 60px;
-    gap: 50px;
+    gap: 32px;
+}
+
+/* Center the links and socials as one group. Auto margins (rather than
+   justify-content: center) keep the top reachable by scrolling on short
+   screens such as a phone in landscape. */
+.navbar-smallscreen-overlay > :first-child {
+    margin-top: auto;
+}
+
+.navbar-smallscreen-overlay > :last-child {
+    margin-bottom: auto;
 }
 
 .hide {
@@ -175,11 +182,16 @@
 .navbar-smallscreen-overlay-socials {
     display: flex;
     flex-direction: row;
-    gap: 20px;
-    font-size: 35px;
+    gap: 28px;
+}
+
+/* Sized on the li: the global "p, li" font-size rule overrides anything set on the ul */
+.navbar-smallscreen-overlay-socials li {
+    font-size: 40px;
 }
 
 .navbar-smallscreen-overlay-socials a {
+    display: flex;
     color: var(--color-white);
     transition: .5s ease-out;
 }
@@ -195,20 +207,43 @@
     }
 }
 
+/* Small screens: slim top bar with the name on the left and the
+   hamburger on the right; the section links live in the slide-out menu. */
 @media screen and (max-width: 1024px) {
     .navbar-links {
         display: none;
     }
 
-    .navbar-logo-name {
-        font-size: 24px;
-    }
-
-    .navbar-logo-subtext {
-        font-size: 13.5px;
+    .navbar-header-inner {
+        max-width: 100%;
+        /* leave room on the right for the 50px hamburger button */
+        padding: 0 80px 0 20px;
     }
 
     .navbar {
-        display: none;
+        height: var(--navbar-mobile-height);
+    }
+
+    .navbar-logo {
+        gap: 2px;
+    }
+
+    .navbar-logo-name {
+        font-size: 20px;
+    }
+
+    .navbar-logo-subtext {
+        font-size: 12px;
+    }
+
+    .navbar-smallscreen-toggle {
+        /* vertically centered in the bar */
+        top: calc((var(--navbar-mobile-height) - 50px) / 2);
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .navbar-header-inner {
+        padding-left: 16px;
     }
 }
