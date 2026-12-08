@@ -1,7 +1,8 @@
 .project-post-card-list {
     margin: 20px 0px;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 425px));
+    /* min(100%, ...) lets a single column shrink to fit narrow phones */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 325px), 425px));
     grid-gap: 75px;
     justify-content: center;
     justify-items: center;
@@ -14,9 +15,9 @@
 }
 
 .postcard {
-    flex: 0 0 33.3%;
     cursor: pointer;
-    min-width: 325px;
+    width: 100%;
+    min-width: 0;
     max-width: 450px;
     background-color: var(--color-light-black);
     border-radius: 10px;
@@ -72,6 +73,7 @@
     padding-top: 15px;
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     gap: 10px;
 }
 
@@ -84,5 +86,25 @@
 .postcard-description-tag p {
     font-size: 15px;
     font-weight: bold;
+}
+
+@media screen and (max-width: 768px) {
+    .project-post-card-list {
+        grid-gap: 40px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .project-post-card-list {
+        grid-gap: 32px;
+    }
+
+    .postcard-image-container {
+        height: 220px;
+    }
+
+    .postcard-image-container img {
+        min-height: 220px;
+    }
 }
 

@@ -1,10 +1,12 @@
 .home-content {
     height: 100vh;
+    /* svh ignores the mobile browser's collapsing URL bar, so the hero doesn't jump */
+    height: 100svh;
 }
 
 .home-description {
     position: absolute;
-    font-size: 40px;
+    font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem);
     display: flex;
     flex-direction: column;
     bottom: 200px;
@@ -14,7 +16,7 @@
 .home-description-typing-info {
     color: var(--color-white);
     text-shadow: 4px 4px 4px #000000;
-    font-size: 40px;
+    font-size: clamp(1.75rem, 1rem + 3vw, 2.5rem);
     display: flex;
     flex-direction: row;
 }
@@ -27,4 +29,66 @@
 .Typewriter__cursor {
     color: var(--color-white);
     text-shadow: 0px 4px 4px #282828;
+}
+
+@media screen and (max-width: 768px) {
+    .home-content {
+        position: relative;
+    }
+
+    /* Dark fade at the bottom of the photo so the text stays readable */
+    .home-content::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.7) 0%, rgba(0, 0, 0, 0.35) 30%, rgba(0, 0, 0, 0) 50%);
+        pointer-events: none;
+    }
+
+    .home-description {
+        /* sit below the face in the portrait crop and keep clear of the edges */
+        bottom: 64px;
+        left: 20px;
+        right: 20px;
+        z-index: 1;
+    }
+
+    /* "I'm a" on one line, the role on its own line. The role is sized so the
+       longest one ("Full Stack Developer.") never wraps, so the block keeps a
+       constant height while typing. */
+    .home-description-typing-info {
+        flex-direction: column;
+        font-size: clamp(1.25rem, 7.5vw, 1.75rem);
+    }
+
+    .home-description-typing-info .Typewriter {
+        white-space: nowrap;
+    }
+
+    /* Fixed accent bar instead of an underline that grows letter by letter */
+    .home-description-typing-info .Typewriter__wrapper {
+        border-bottom: none;
+    }
+
+    .home-description-typing-info::after {
+        content: "";
+        display: block;
+        width: 60px;
+        height: 4px;
+        margin-top: 10px;
+        background: var(--color-light-blue);
+    }
+
+    .home-description-typing-info .Typewriter__cursor {
+        color: var(--color-light-blue);
+        font-weight: 300;
+        text-shadow: none;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .home-description {
+        left: 16px;
+        right: 16px;
+    }
 }

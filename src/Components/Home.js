@@ -4,12 +4,22 @@ import Images from '../Constants/Images';
 import { Parallax } from 'react-parallax';
 import '../Styles/Home.css';
 
+const isSmallScreen = () => window.matchMedia('(max-width: 768px)').matches;
+
+// Lighter parallax on small screens, none when the user prefers reduced motion.
+const getParallaxStrength = () => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        return 0;
+    }
+    return isSmallScreen() ? 120 : 250;
+};
+
 export const Home = React.forwardRef((props, refs) => {
 
     return (
         <div className='home container' ref={refs}>
             <Parallax   bgImage={Images.ProfessionalPhoto}
-                        strength={250}
+                        strength={getParallaxStrength()}
                         bgImageStyle={{
                             position: 'absolute',
                             maxHeight: '100%',
@@ -26,7 +36,8 @@ export const Home = React.forwardRef((props, refs) => {
                                         strings: ['Graphics Programmer.', 
                                                 'Game Developer.',
                                                 'Full Stack Developer.'],
-                                        cursor: ' \u2588',
+                                        // thin bar on phones; the block cursor is too heavy at that size
+                                        cursor: isSmallScreen() ? '|' : ' \u2588',
                                         autoStart: true,
                                         loop: true,
                                         delay: 80
