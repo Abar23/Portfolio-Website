@@ -1,7 +1,12 @@
 {
   "files": {
-    "main.css": "/static/css/main.7be4290b.css",
-    "main.js": "/static/js/main.2a573605.js",
+    "main.css": "/static/css/main.406614dd.css",
+    "main.js": "/static/js/main.48ebb199.js",
+    "static/css/751.cfef1320.chunk.css": "/static/css/751.cfef1320.chunk.css",
+    "static/js/751.d3e768ef.chunk.js": "/static/js/751.d3e768ef.chunk.js",
+    "static/css/974.77adedee.chunk.css": "/static/css/974.77adedee.chunk.css",
+    "static/js/974.27441a98.chunk.js": "/static/js/974.27441a98.chunk.js",
+    "static/js/178.c95eb8e5.chunk.js": "/static/js/178.c95eb8e5.chunk.js",
     "static/media/Resume of Anthony Bartholomew.pdf": "/static/media/Resume of Anthony Bartholomew.f240dbdb68c47cf1820a.pdf",
     "static/media/Professional Photo.webp": "/static/media/Professional Photo.2f6f94e608c6e20046f2.webp",
     "static/media/Rocket Racing.webp": "/static/media/Rocket Racing.cdfe9d0d048cfd4beca0.webp",
@@ -14,11 +19,16 @@
     "static/media/MandelBulb.webp": "/static/media/MandelBulb.257f2c306000d8fb507f.webp",
     "static/media/Portal Mario.webp": "/static/media/Portal Mario.161ec97e8046a224cbba.webp",
     "index.html": "/index.html",
-    "main.7be4290b.css.map": "/static/css/main.7be4290b.css.map",
-    "main.2a573605.js.map": "/static/js/main.2a573605.js.map"
+    "main.406614dd.css.map": "/static/css/main.406614dd.css.map",
+    "main.48ebb199.js.map": "/static/js/main.48ebb199.js.map",
+    "751.cfef1320.chunk.css.map": "/static/css/751.cfef1320.chunk.css.map",
+    "751.d3e768ef.chunk.js.map": "/static/js/751.d3e768ef.chunk.js.map",
+    "974.77adedee.chunk.css.map": "/static/css/974.77adedee.chunk.css.map",
+    "974.27441a98.chunk.js.map": "/static/js/974.27441a98.chunk.js.map",
+    "178.c95eb8e5.chunk.js.map": "/static/js/178.c95eb8e5.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.7be4290b.css",
-    "static/js/main.2a573605.js"
+    "static/css/main.406614dd.css",
+    "static/js/main.48ebb199.js"
   ]
 }
