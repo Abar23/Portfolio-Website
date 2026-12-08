@@ -1,7 +1,17 @@
-import React, { createRef } from "react";
+import React, { createRef, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from 'react-router-dom';
-import { MainPage, Resume, NotFound, PortalMario } from './Components';
+import { MainPage } from './Components';
+import { Resume } from './Resume';
 import { AnimatePresence } from 'framer-motion'
+
+// Rarely visited pages load on demand so the main bundle stays smaller
+// (PortalMario alone pulls in the Swiper library). Resume stays in the main
+// bundle: lazy-loading it saved ~35 KB on the home page but dropped the resume
+// page's Lighthouse score from 98 to ~82 when it is opened directly.
+const NotFound = lazy(() => import('./NotFound').then(m => ({ default: m.NotFound })));
+const PortalMario = lazy(() => import('./PortalMario').then(m => ({ default: m.PortalMario })));
+
+const withSuspense = (element) => <Suspense fallback={null}>{element}</Suspense>;
 
 export const AnimatedRoutes = (props) => {
 
@@ -40,8 +50,8 @@ export const AnimatedRoutes = (props) => {
             <Routes location={location} key={location.pathname}>
                 <Route path='/' element={<MainPage options={options} callback={callback} ref={[newRef(), newRef(), newRef(), newRef()]} setElementScrollData={props.setElementScrollData} elementScrollData={props.elementScrollData} />} />
                 <Route path='/resume' element={<Resume setViewingResume={props.setViewingResume} />} />
-                <Route path='/portal-mario' element={<PortalMario setViewingResume={props.setViewingResume} />} />
-                <Route path='*' element={<NotFound setViewingResume={props.setViewingResume} />} />
+                <Route path='/portal-mario' element={withSuspense(<PortalMario setViewingResume={props.setViewingResume} />)} />
+                <Route path='*' element={withSuspense(<NotFound setViewingResume={props.setViewingResume} />)} />
             </Routes>
         </AnimatePresence>
     )

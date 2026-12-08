@@ -28,11 +28,14 @@
 }
 
 .navbar-links li {
-    padding: 0 1rem;
     cursor: pointer;
-    padding-top: 28px;
-    padding-bottom: 29px;
     transition: .5s ease;
+}
+
+/* The link fills the whole item so the full padded area is clickable */
+.navbar-links li > a {
+    display: block;
+    padding: 28px 1rem 29px 1rem;
 }
 
 .underline {
@@ -144,12 +147,16 @@
 }
 
 .navbar-smallscreen-overlay-links li {
+    font-size: 25px;
+    cursor: pointer;
+}
+
+/* The link fills the whole row so the full padded area is tappable */
+.navbar-smallscreen-overlay-links li > a {
     display: flex;
     align-items: center;
     padding-top: 20px;
     padding-bottom: 20px;
-    font-size: 25px;
-    cursor: pointer;
 }
 
 .navbar-smallscreen-overlay-icon-text {

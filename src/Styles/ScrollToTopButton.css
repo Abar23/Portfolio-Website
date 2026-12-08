@@ -11,9 +11,12 @@
     opacity: 0.7;
 }
 
+/* visibility (delayed until the fade finishes) makes the hidden button
+   untappable and skipped by keyboard focus, not just invisible */
 .scroll-button-animate-hide {
     opacity: 0;
-    transition: .2s ease-in;
+    visibility: hidden;
+    transition: opacity .2s ease-in, visibility 0s linear .2s;
 }
 
 .scroll-button-animate-show {
