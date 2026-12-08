@@ -4,7 +4,7 @@ function Postcard({ title, description, tags, imageSrc, imageAlt }) {
   return (
     <div className='postcard'>
       <div className='postcard-image-container'>
-        <img src={imageSrc} alt={imageAlt} />
+        <img src={imageSrc} alt={imageAlt} loading='lazy' decoding='async' />
       </div>
       <div className='postcard-description'>
         <div className='section-title'>
