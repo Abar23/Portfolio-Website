@@ -33,7 +33,7 @@ export const ScrollToTopButton = () => {
     }, []);
 
     return (
-        <button className={'scroll-to-top-button ' + (scrollButtonVisibility ? 'scroll-button-animate-show' : 'scroll-button-animate-hide')} onClick={scrollToTop} ref={scrollToTopButton}>
+        <button className={'scroll-to-top-button ' + (scrollButtonVisibility ? 'scroll-button-animate-show' : 'scroll-button-animate-hide')} onClick={scrollToTop} ref={scrollToTopButton} aria-label='Scroll to top'>
             <MdKeyboardArrowUp />
         </button>
     )
