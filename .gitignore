@@ -21,3 +21,16 @@
 npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
+
+# claude code
+/.claude/
+CLAUDE.md
+CLAUDE.local.md
+
+# beads
+/.beads/
+/.dolt/
+*.db
+.beads-credential-key
+*.gate.lock*
+AGENTS.md
