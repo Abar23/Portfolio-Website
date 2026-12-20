@@ -23,15 +23,32 @@ const getParallaxStrength = () => {
     return isSmallScreen() ? 120 : 250;
 };
 
+// At the top of the page react-parallax has already moved the photo up, because
+// the hero starts below the header. Lowering the photo by the same amount stops
+// the background showing underneath it.
+const getPhotoOffset = () => {
+    const header = document.querySelector('.navbar-header');
+    return header ? getParallaxStrength() * header.offsetHeight / window.innerHeight : 0;
+};
+const subscribeToResize = (onChange) => {
+    window.addEventListener('resize', onChange);
+    return () => window.removeEventListener('resize', onChange);
+};
+
 export const Home = React.forwardRef((props, refs) => {
     const portrait = useSyncExternalStore(subscribeToPortrait, isPortrait);
+    const photoOffset = useSyncExternalStore(subscribeToResize, getPhotoOffset);
+    const strength = getParallaxStrength();
 
     return (
         <div className='home container' ref={refs}>
-            <Parallax   bgImage={portrait ? Images.ProfessionalPhotoPortrait : Images.ProfessionalPhoto}
-                        strength={getParallaxStrength()}
+            {/* The key remounts it when the strength changes; it would keep the old position until the next scroll */}
+            <Parallax   key={strength}
+                        bgImage={portrait ? Images.ProfessionalPhotoPortrait : Images.ProfessionalPhoto}
+                        strength={strength}
                         bgImageStyle={{
                             position: 'absolute',
+                            top: photoOffset,
                             maxHeight: '100%',
                             // maxHeight alone leaves the photo too narrow on wide, short screens
                             minWidth: '100%',
