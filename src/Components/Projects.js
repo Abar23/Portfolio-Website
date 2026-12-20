@@ -22,6 +22,18 @@ export const Projects = React.forwardRef((props, refs) => {
                             imageSrc={Images.RocketRacing}
                             imageAlt="RocketRacing"
                         />
+
+                        <Postcard
+                            title="The Outer Worlds: Spacer's Choice Edition"
+                            description="Led development of frag, corrosive, and shock grenades, a feature backported from The Outer Worlds 2, spanning gameplay mechanics, UI, and AI reactions. Also resolved gameplay, quest, visual, and performance bugs for the game's update."
+                            tags={[
+                                { text: "C++", backgroundColor: "background-pastel-teal" },
+                                { text: "Blueprints", backgroundColor: "background-pastel-teal" },
+                                { text: "Unreal Engine 4", backgroundColor: "background-pastel-red" },
+                            ]}
+                            imageSrc={Images.SpacersChoice}
+                            imageAlt="The Outer Worlds: Spacer's Choice Edition"
+                        />
                     </div>
                 </div>
 

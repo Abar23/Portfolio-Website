@@ -9,6 +9,7 @@ const DodgeBrawl = require('../Assets/Dodge Brawl.webp');
 const RayTracer = require('../Assets/Ray Trace Image.webp');
 const SkeletalAnimation = require('../Assets/Animation Project.webp');
 const RocketRacing = require('../Assets/Rocket Racing.webp');
+const SpacersChoice = require('../Assets/Spacers Choice Edition.webp');
 
 const Images = {
     MandelBuld, 
@@ -20,7 +21,8 @@ const Images = {
     DodgeBrawl,
     RayTracer,
     SkeletalAnimation,
-    RocketRacing
+    RocketRacing,
+    SpacersChoice
 };
 
 export default Images;

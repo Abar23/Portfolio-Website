@@ -6,6 +6,8 @@
     grid-gap: 75px;
     justify-content: center;
     justify-items: center;
+    /* keep each card as tall as its own content instead of the tallest in its row */
+    align-items: start;
 }
 
 .project-section-list {
