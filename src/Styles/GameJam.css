@@ -383,7 +383,7 @@
             transform: translateX(-3px) skewX(-20deg) !important;
         }
 
-        /* ---------- Menu: links as slanted bars ---------- */
+        /* ---------- Menu: level bars with slightly angled ends ---------- */
         .navbar-smallscreen-overlay {
             padding-inline: 20px;
             border-right: 1px solid var(--color-light-blue);
@@ -397,16 +397,8 @@
         .navbar-smallscreen-overlay-links li {
             border-bottom: 5px solid var(--color-navy-blue);
             background: var(--color-light-black);
-            clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+            clip-path: polygon(6px 0, 100% 0, calc(100% - 6px) 100%, 0 100%);
             font-size: 22px;
-        }
-
-        .navbar-smallscreen-overlay-links li:nth-child(odd) {
-            transform: rotate(-2deg);
-        }
-
-        .navbar-smallscreen-overlay-links li:nth-child(even) {
-            transform: rotate(1.5deg);
         }
 
         .navbar-smallscreen-overlay-links li > a {
@@ -434,18 +426,6 @@
 
         .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) :is(svg, span) {
             color: var(--color-black);
-        }
-
-        .navbar-smallscreen-overlay-socials {
-            transform: skewX(-10deg);
-        }
-
-        .navbar-smallscreen-overlay-socials li:first-child {
-            transform: rotate(-5deg);
-        }
-
-        .navbar-smallscreen-overlay-socials li:last-child {
-            transform: rotate(4deg);
         }
 
         /* ---------- Text on the photo ---------- */
