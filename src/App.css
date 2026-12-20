@@ -15,6 +15,13 @@
     --color-pastel-green: rgb(158, 203, 145);
     --color-pastel-red: rgb(210, 100, 102);
 
+    /* Darker pastels for label backgrounds: white text needs 4.5:1 contrast */
+    --color-label-teal: rgb(13, 128, 128);
+    --color-label-purple: rgb(129, 107, 146);
+    --color-label-orange: rgb(157, 104, 30);
+    --color-label-green: rgb(95, 122, 87);
+    --color-label-red: rgb(182, 86, 88);
+
     /* Height of the mobile top bar (<=1024px), not counting its 1px borders */
     --navbar-mobile-height: 64px;
 }
@@ -80,23 +87,23 @@ button:focus-visible {
 }
 
 .background-pastel-teal {
-    background-color: var(--color-pastel-teal);
+    background-color: var(--color-label-teal);
 }
 
 .background-pastel-purple {
-    background-color: var(--color-pastel-purple);
+    background-color: var(--color-label-purple);
 }
 
 .background-pastel-orange {
-    background-color: var(--color-pastel-orange);
+    background-color: var(--color-label-orange);
 }
 
 .background-pastel-red {
-    background-color: var(--color-pastel-red);
+    background-color: var(--color-label-red);
 }
 
 .background-pastel-green {
-    background-color: var(--color-pastel-green);
+    background-color: var(--color-label-green);
 }
 
 .p-nav-link-text {
