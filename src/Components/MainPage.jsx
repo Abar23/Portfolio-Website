@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 import { Element } from 'react-scroll';
 import { Home, Contact, Footer, About, Projects } from './Components';
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 
 export const MainPage = React.forwardRef((props, refs) => {
 
@@ -56,10 +56,10 @@ export const MainPage = React.forwardRef((props, refs) => {
     }, [refs, props])
 
     return (
-        <motion.div
+        <m.div
             initial={{translateX: "-100vw", opacity: 0}}
-            animate={{translateX: 0, opacity: 1 , transition:{ type: "tween"}}}
-            exit={{translateX: "-100vw", opacity: 0, transition:{ type: "tween"}}}
+            animate={{translateX: 0, opacity: 1 , transition:{ type: "tween", ease: "easeInOut"}}}
+            exit={{translateX: "-100vw", opacity: 0, transition:{ type: "tween", ease: "easeInOut"}}}
         >
             <Element>
                 <Home ref={refs[0]}/>
@@ -74,6 +74,6 @@ export const MainPage = React.forwardRef((props, refs) => {
                 <Contact ref={refs[3]}/>
             </Element>
             <Footer/>
-        </motion.div>
+        </m.div>
     )
 })

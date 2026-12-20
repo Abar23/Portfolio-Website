@@ -5,7 +5,7 @@ import { VscFilePdf } from 'react-icons/vsc';
 import { FaUniversity } from 'react-icons/fa';
 import { MdWork } from 'react-icons/md';
 import { BsAwardFill, BsGearFill } from 'react-icons/bs';
-import { motion } from "framer-motion";
+import * as m from "framer-motion/m";
 import ResumeInfoSection from './ResumeInfoSection';
 import Svg from '../Constants/Svg';
 import '../Styles/Resume.css';
@@ -112,10 +112,10 @@ export const Resume = (props) => {
     }, [props]);
 
     return (
-        <motion.div
+        <m.div
             initial={{ translateX: "100vw", opacity: 0 }}
-            animate={{ translateX: 0, opacity: 1, transition: { type: "tween" } }}
-            exit={{ translateX: "100vw", opacity: 0, transition: { type: "tween" } }}
+            animate={{ translateX: 0, opacity: 1, transition: { type: "tween", ease: "easeInOut" } }}
+            exit={{ translateX: "100vw", opacity: 0, transition: { type: "tween", ease: "easeInOut" } }}
         >
             <div className='contact container background-light-grey'>
                 <div className='container-inner'>
@@ -301,6 +301,6 @@ export const Resume = (props) => {
             </div>
             <Contact />
             <Footer />
-        </motion.div>
+        </m.div>
     )
 }
