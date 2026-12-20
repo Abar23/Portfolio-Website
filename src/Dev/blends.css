@@ -1,0 +1,1605 @@
+/* Layouts that fuse Terminal, Scrapbook, Arcade and Outline (see layouts.css for
+   the originals). Like those, they only use the color variables from App.css.
+
+   Dev Log        Terminal + Scrapbook
+   Boot Screen    Terminal + Arcade
+   Blueprint      Terminal + Outline
+   Zine           Scrapbook + Outline
+   Game Jam       Arcade + Scrapbook
+   Player Select  Arcade + Outline
+   Mashup         all four */
+
+:root {
+    --font-mono: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+    --font-hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    --shape-hexagon: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    --shape-slant: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+    --shape-cut: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 26px 100%, 0 calc(100% - 26px));
+}
+
+/* ========== Parts used by several blends ========== */
+
+/* ---------- All: no lines around About, resume headings inside their box ---------- */
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='zine'],
+    [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup'],
+    [data-layout='pixel'], [data-layout='hud'], [data-layout='quest'], [data-layout='souls'],
+    [data-layout='cyberpunk'], [data-layout='stardew'], [data-layout='gears'], [data-layout='halo'], [data-layout='tekken'],
+    [data-layout='lastofus'], [data-layout='borderlands'], [data-layout='cod'], [data-layout='cronos'], [data-layout='residentevil'], [data-layout='outlast'],
+    [data-layout='terraria'], [data-layout='dota'], [data-layout='isaac'], [data-layout='amnesia'], [data-layout='windwaker'], [data-layout='botw']) {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+        height: 100%;
+        min-height: 100%;
+    }
+
+    .resume-fieldset {
+        padding-bottom: 20px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        margin-bottom: 16px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+}
+
+/* ---------- Terminal: monospace text ---------- */
+/* :where() keeps this as weak as the "p, li" rule in App.css */
+:where([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint']) :is(p, li) {
+    font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.05rem);
+    line-height: 1.6;
+}
+
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint']) {
+    body {
+        font-family: var(--font-mono);
+    }
+
+    /* Monospace is wider: shrink the tagline so it stays on one line on phones */
+    .navbar-logo-subtext {
+        font-size: min(12px, 2.9vw);
+        white-space: nowrap;
+    }
+
+    .section-title h3 {
+        font-size: 1.2rem;
+    }
+
+    .resume-info-section h2 {
+        font-size: 1.15rem;
+    }
+}
+
+/* ---------- Terminal: thin outlined tags ---------- */
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='mashup']) {
+    .postcard-description-tag {
+        padding: 0 8px;
+        border: 1px solid var(--color-navy-blue);
+        border-radius: 0;
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        color: var(--color-accent-text);
+        font-family: var(--font-mono);
+        font-size: 13px;
+        font-weight: normal;
+    }
+}
+
+/* ---------- Left-aligned sections, three projects in a row ---------- */
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='player'], [data-layout='mashup']) {
+    .section-title h2 {
+        text-align: left;
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    }
+}
+
+/* ---------- Arcade: heavy slanted capitals ---------- */
+:is([data-layout='bootscreen'], [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup']) {
+    .section-title h2,
+    .lower-section-title,
+    .home-description h1 {
+        font-style: italic;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .postcard-description-tag {
+        border-radius: 0;
+        transform: skewX(-14deg);
+    }
+
+    .postcard-description-tag p {
+        transform: skewX(14deg);
+    }
+
+    .contact-icon-container {
+        border-radius: 0;
+        clip-path: var(--shape-hexagon);
+    }
+
+    .resume-download-button {
+        border-radius: 0;
+        clip-path: var(--shape-slant);
+    }
+}
+
+/* ---------- Arcade: cut corners with a thin line that follows the cut ---------- */
+/* clip-path would cut a border off, so the line is the element's background
+   showing around a slightly smaller copy of the shape */
+:is([data-layout='bootscreen'], [data-layout='player'], [data-layout='mashup']) {
+    .contact-box {
+        isolation: isolate;
+        border: none;
+        border-radius: 0;
+        background: var(--color-light-blue);
+        box-shadow: none;
+        clip-path: var(--shape-cut);
+    }
+
+    .contact-box::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 2px;
+        background: var(--color-light-black);
+        clip-path: var(--shape-cut);
+    }
+}
+
+:is([data-layout='bootscreen'], [data-layout='player']) {
+    .project-post-card-list {
+        align-items: stretch;
+    }
+
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        isolation: isolate;
+        max-width: none;
+        padding: 2px;
+        border: none;
+        border-radius: 0;
+        background: var(--color-navy-blue);
+        box-shadow: none;
+        clip-path: var(--shape-cut);
+    }
+
+    .postcard:hover {
+        background: var(--color-light-blue);
+    }
+
+    .postcard::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 2px;
+        background: var(--color-light-black);
+        clip-path: var(--shape-cut);
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+        clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 26px, 100% 100%, 0 100%);
+    }
+}
+
+/* ---------- Outline: hollow headings and project numbers ---------- */
+:is([data-layout='blueprint'], [data-layout='zine'], [data-layout='player'], [data-layout='mashup']) {
+    .section-title h2 {
+        /* Filled with the page color and painted over the stroke, because the
+           letters are made of overlapping shapes that would show inside */
+        color: var(--color-light-black);
+        paint-order: stroke fill;
+        font-size: clamp(2.1rem, 1.1rem + 4vw, 5rem);
+        line-height: 1.05;
+        text-transform: uppercase;
+        /* In em, so it doesn't fill the small letters on phones */
+        -webkit-text-stroke: max(2px, 0.05em) var(--color-light-blue);
+    }
+
+    .projects .section-title h2 {
+        color: var(--color-light-grey);
+    }
+
+    .project-section-list {
+        counter-reset: project;
+        gap: 72px;
+    }
+
+    .postcard {
+        counter-increment: project;
+    }
+
+    @media (min-width: 1025px) {
+        .home-description h1 {
+            color: var(--color-light-black);
+            paint-order: stroke fill;
+            line-height: 1;
+            text-shadow: none;
+            text-transform: uppercase;
+            -webkit-text-stroke: 6px var(--color-white);
+        }
+    }
+}
+
+/* ---------- Scrapbook: folder tabs standing on the bottom edge of the bar ---------- */
+:is([data-layout='devlog'], [data-layout='zine'], [data-layout='gamejam']) {
+    @media (min-width: 1025px) {
+        .navbar {
+            height: 76px;
+            align-items: stretch;
+        }
+
+        .navbar > * {
+            align-self: flex-end;
+        }
+
+        .navbar > a {
+            align-self: center;
+        }
+
+        .navbar-links {
+            gap: 6px;
+        }
+
+        .navbar-links li {
+            border: none;
+            background: var(--color-light-grey);
+        }
+
+        .navbar-links li > a {
+            padding: 13px 20px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+    }
+}
+
+/* ---------- Terminal: "./" in front of the links ---------- */
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='mashup']) {
+    @media (min-width: 1025px) {
+        .navbar-links li {
+            font-family: var(--font-mono);
+            font-size: 15px;
+        }
+
+        .navbar-links li > a::before {
+            content: "./";
+            color: var(--color-light-blue);
+        }
+    }
+}
+
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='mashup']) .navbar-links .activeClass > a::before {
+    color: inherit;
+}
+
+/* ---------- Outline: vertical nav rail ---------- */
+:is([data-layout='blueprint'], [data-layout='mashup']) {
+    @media (min-width: 1025px) {
+        /* No height, because code that scrolls or places the photo allows for a top bar */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 72px;
+            max-width: none;
+            padding: 24px 0;
+            overflow-y: auto;
+            background: var(--color-light-black);
+            border-right: 1px solid var(--color-light-blue);
+        }
+
+        /* Sideways text that reads from bottom to top */
+        .navbar {
+            height: 100%;
+            min-height: max-content;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            align-items: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        .navbar-logo-name {
+            font-size: 18px;
+        }
+
+        .navbar-logo-subtext {
+            display: none;
+        }
+
+        .navbar-links {
+            flex-direction: row-reverse;
+        }
+
+        .navbar-links li {
+            border: none;
+        }
+
+        .navbar-links li > a {
+            padding: 18px 24px;
+        }
+
+        main {
+            margin-left: 72px;
+        }
+    }
+}
+
+/* ---------- Dark fade behind large text on the photo ---------- */
+:is([data-layout='blueprint'], [data-layout='zine'], [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup']) {
+    @media (min-width: 1025px) {
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+    }
+}
+
+/* ========== Dev Log (Terminal + Scrapbook): a programmer's notebook ========== */
+[data-layout='devlog'] {
+    /* Graph paper */
+    .background-light-grey,
+    .background-light-black {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+        background-size: 24px 24px;
+    }
+
+    .section-title h2,
+    .lower-section-title,
+    .home-description h1 {
+        font-family: var(--font-hand);
+    }
+
+    /* Handwritten command with a highlighter stroke */
+    .section-title h2 {
+        width: fit-content;
+        padding-right: 20px;
+        font-size: clamp(1.6rem, 1.2rem + 2vw, 2.5rem);
+        background: linear-gradient(to top, transparent 14%, var(--color-navy-blue) 14%, var(--color-navy-blue) 46%, transparent 46%);
+    }
+
+    .section-title h2::before {
+        content: "> ";
+        color: var(--color-light-blue);
+        font-family: var(--font-mono);
+    }
+
+    .project-section-list {
+        gap: 48px;
+    }
+
+    .project-post-card-list {
+        grid-gap: 44px 32px;
+        margin-top: 40px;
+    }
+
+    /* Terminal windows printed out and taped to the page */
+    .postcard,
+    .postcard:hover,
+    .contact-box {
+        position: relative;
+        padding-top: 28px;
+        border: 1px solid var(--color-navy-blue);
+        border-radius: 0;
+        background:
+            radial-gradient(circle at 16px 14px, var(--color-light-blue) 4px, transparent 5px) no-repeat,
+            radial-gradient(circle at 32px 14px, var(--color-grey) 4px, transparent 5px) no-repeat,
+            radial-gradient(circle at 48px 14px, var(--color-grey) 4px, transparent 5px) no-repeat,
+            linear-gradient(var(--color-navy-blue), var(--color-navy-blue)) top / 100% 28px no-repeat,
+            var(--color-light-black);
+        box-shadow: 4px 8px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .postcard:nth-child(odd) {
+        transform: rotate(-1.2deg);
+    }
+
+    .postcard:nth-child(even) {
+        transform: rotate(1deg);
+    }
+
+    .postcard:hover {
+        border-color: var(--color-light-blue);
+        transform: none;
+    }
+
+    .postcard:hover img {
+        transform: none;
+    }
+
+    .postcard::before,
+    .contact-box::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: -13px;
+        left: calc(50% - 48px);
+        width: 96px;
+        height: 26px;
+        background: color-mix(in srgb, var(--color-light-blue) 75%, transparent);
+        transform: rotate(-2deg);
+    }
+
+    .postcard-image-container {
+        height: 210px;
+        border-radius: 0;
+    }
+
+    .contact-box {
+        margin-top: 12px;
+        padding: 60px 36px 32px;
+        transform: rotate(-0.8deg);
+    }
+
+    .contact-icon-container {
+        border-radius: 0;
+    }
+
+    /* Notebook page with a margin line */
+    .resume-fieldset {
+        padding: 12px 12px 24px;
+        border: 1px solid var(--color-navy-blue);
+        border-left: 6px double var(--color-light-blue);
+        border-radius: 0;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 0 20px;
+    }
+
+    .lower-section-title {
+        font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.1rem);
+    }
+
+    .resume-info-section-line {
+        height: 0;
+        border: none;
+        border-top: 1px dashed var(--color-grey);
+        background: none;
+    }
+
+    .resume-download-button {
+        border-radius: 0;
+        transform: rotate(-1deg);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-links li {
+            border-radius: 6px 6px 0 0;
+        }
+
+        /* A terminal window taped to the photo */
+        .home-description {
+            bottom: 110px;
+            padding: 56px 36px 32px;
+            border: 1px solid var(--color-light-blue);
+            background:
+                radial-gradient(circle at 18px 16px, var(--color-light-blue) 5px, transparent 6px) no-repeat,
+                radial-gradient(circle at 38px 16px, var(--color-grey) 5px, transparent 6px) no-repeat,
+                radial-gradient(circle at 58px 16px, var(--color-grey) 5px, transparent 6px) no-repeat,
+                linear-gradient(var(--color-navy-blue), var(--color-navy-blue)) top / 100% 32px no-repeat,
+                var(--color-light-black);
+            box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.5);
+            text-shadow: none;
+            transform: rotate(-2deg);
+        }
+
+        .home-description::before {
+            content: "";
+            position: absolute;
+            top: -18px;
+            left: calc(50% - 65px);
+            width: 130px;
+            height: 34px;
+            background: color-mix(in srgb, var(--color-light-blue) 80%, transparent);
+            transform: rotate(-2deg);
+        }
+
+        .home-description h1 {
+            font-size: 3.5rem;
+            line-height: 1.4;
+        }
+
+        /* Fixed width so the window doesn't resize while the text types */
+        .home-description-typing-info {
+            width: 32ch;
+            font-size: 1.4rem;
+            text-shadow: none;
+        }
+    }
+}
+
+/* ========== Boot Screen (Terminal + Arcade): an old machine starting a game ========== */
+[data-layout='bootscreen'] {
+    /* Scan lines */
+    .background-light-grey,
+    .background-light-black {
+        background-image: repeating-linear-gradient(rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 5px);
+    }
+
+    .section-title h2 {
+        width: fit-content;
+        padding: 8px 40px 8px 18px;
+        border-left: 8px solid var(--color-light-blue);
+        background: var(--color-navy-blue);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+        font-size: clamp(1.1rem, 0.75rem + 2vw, 2.1rem);
+    }
+
+    .section-title h2::before {
+        content: "> ";
+        color: var(--color-light-blue);
+    }
+
+    .section-title h3 {
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .project-section-list {
+        gap: 40px;
+    }
+
+    .project-post-card-list {
+        grid-gap: 24px;
+    }
+
+    .postcard-image-container {
+        height: 200px;
+    }
+
+    .postcard-description {
+        padding-bottom: 32px;
+    }
+
+    .resume-fieldset {
+        border: 1px solid var(--color-navy-blue);
+        border-left: 8px solid var(--color-light-blue);
+        border-radius: 0;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 10px 20px;
+        background: var(--color-navy-blue);
+    }
+
+    .lower-section-title {
+        font-size: clamp(1.1rem, 0.9rem + 1vw, 1.6rem);
+    }
+
+    /* Loading bar */
+    .resume-info-section-line {
+        height: 8px;
+        margin: 6px 0;
+        border: none;
+        background: repeating-linear-gradient(90deg, var(--color-light-blue) 0 10px, transparent 10px 14px);
+        mask: linear-gradient(90deg, #000 45%, rgba(0, 0, 0, 0.25) 45%);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            border-bottom: 2px solid var(--color-light-blue);
+        }
+
+        .navbar {
+            height: 64px;
+        }
+
+        .navbar-logo-name {
+            font-size: 18px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li {
+            border: none;
+            clip-path: var(--shape-slant);
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li > a {
+            padding: 20px 24px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        .home-description {
+            bottom: 110px;
+        }
+
+        .home-description h1 {
+            font-size: 7rem;
+            line-height: 1.1;
+            text-shadow: 6px 6px 0 var(--color-navy-blue), 10px 10px 20px #000000;
+        }
+
+        /* Fixed width so the bar doesn't resize while the text types */
+        .home-description-typing-info {
+            width: 38ch;
+            margin-top: 12px;
+            padding: 14px 32px 14px 20px;
+            border-left: 12px solid var(--color-light-blue);
+            background: repeating-linear-gradient(rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px), var(--color-light-black);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+            font-size: 1.5rem;
+            text-shadow: none;
+            white-space: nowrap;
+        }
+
+        .home-description-typing-info::before {
+            content: ">\00a0";
+            color: var(--color-light-blue);
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ========== Blueprint (Terminal + Outline): a technical drawing ========== */
+[data-layout='blueprint'] {
+    /* Fine grid with a heavier line every fifth square */
+    .background-light-grey,
+    .background-light-black {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+            linear-gradient(rgba(255, 255, 255, 0.022) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.022) 1px, transparent 1px);
+        background-size: 100px 100px, 100px 100px, 20px 20px, 20px 20px;
+    }
+
+    .section-title h2 {
+        width: fit-content;
+        font-size: clamp(1.9rem, 1rem + 3.6vw, 4.25rem);
+        -webkit-text-stroke-width: max(2px, 0.045em);
+    }
+
+    /* Dimension line as wide as the heading */
+    .section-title h2::after {
+        content: "";
+        display: block;
+        height: 13px;
+        margin-top: 10px;
+        border: solid var(--color-grey);
+        border-width: 0 1px;
+        background: linear-gradient(var(--color-grey), var(--color-grey)) center / 100% 1px no-repeat;
+    }
+
+    .project-post-card-list {
+        grid-gap: 48px 40px;
+        margin-top: 32px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        isolation: isolate;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    /* Dashed outline shifted behind the picture */
+    .postcard-image-container {
+        width: calc(100% - 12px);
+        height: 220px;
+        overflow: visible;
+        border: 1px solid var(--color-light-blue);
+        border-radius: 0;
+        background: none;
+    }
+
+    .postcard-image-container::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 11px -13px -13px 11px;
+        border: 1px dashed var(--color-light-blue);
+    }
+
+    .postcard:hover img {
+        transform: translate(6px, 6px);
+    }
+
+    .postcard-description {
+        padding: 28px 0 0;
+    }
+
+    .postcard-description h3::before {
+        content: "FIG. " counter(project, decimal-leading-zero);
+        display: block;
+        margin-bottom: 2px;
+        color: var(--color-accent-text);
+        font-size: 0.85rem;
+        font-weight: normal;
+    }
+
+    .contact-box {
+        border: 1px dashed var(--color-light-blue);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .contact-icon-container {
+        border: 1px solid var(--color-light-blue);
+        border-radius: 0;
+        background: none;
+    }
+
+    .resume-fieldset {
+        border: 1px dashed var(--color-navy-blue);
+        border-radius: 0;
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 12px 20px;
+        border-bottom: 1px dashed var(--color-navy-blue);
+    }
+
+    .lower-section-title {
+        color: var(--color-light-grey);
+        paint-order: stroke fill;
+        font-size: clamp(1.2rem, 0.9rem + 1.8vw, 2.4rem);
+        text-transform: uppercase;
+        -webkit-text-stroke: max(1.5px, 0.045em) var(--color-light-blue);
+    }
+
+    .lower-section-title svg {
+        color: var(--color-light-blue);
+    }
+
+    .resume-info-section-line {
+        height: 1px;
+        border: none;
+    }
+
+    .resume-download-button {
+        border: 1px solid var(--color-light-blue);
+        border-radius: 0;
+        background: none;
+        color: var(--color-white);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-links .activeClass {
+            background: var(--color-navy-blue);
+        }
+
+        /* Corner marks around the text, like a selected part in a drawing */
+        .home-description {
+            --mark: linear-gradient(var(--color-white) 0 0);
+            bottom: 70px;
+            padding: 20px 32px 28px;
+            background:
+                var(--mark) 0 0 / 28px 2px,
+                var(--mark) 0 0 / 2px 28px,
+                var(--mark) 100% 0 / 28px 2px,
+                var(--mark) 100% 0 / 2px 28px,
+                var(--mark) 0 100% / 28px 2px,
+                var(--mark) 0 100% / 2px 28px,
+                var(--mark) 100% 100% / 28px 2px,
+                var(--mark) 100% 100% / 2px 28px;
+            background-repeat: no-repeat;
+        }
+
+        .home-description h1 {
+            font-size: 9rem;
+            line-height: 1.1;
+        }
+
+        /* Fixed width so the corner marks don't move while the text types */
+        .home-description-typing-info {
+            width: 32ch;
+            font-size: 1.6rem;
+        }
+    }
+}
+
+/* ========== Zine (Scrapbook + Outline): cut-out letters, prints and sticky notes ========== */
+[data-layout='zine'] {
+    /* Hollow letters over a highlighter stroke */
+    .section-title h2 {
+        width: fit-content;
+        margin-inline: auto;
+        padding: 0 0.4em;
+        /* Small enough to stay on one line, as the highlighter only covers one */
+        font-size: clamp(1.1rem, 6vw, 5rem);
+        background: linear-gradient(to top, transparent 8%, var(--color-navy-blue) 8%, var(--color-navy-blue) 44%, transparent 44%);
+        -webkit-text-stroke-color: var(--color-white);
+        transform: rotate(-1.5deg);
+    }
+
+    .project-post-card-list {
+        grid-gap: 64px 72px;
+        margin-top: 56px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    /* Only the print is tilted, so the text below stays easy to read */
+    .postcard-image-container {
+        overflow: visible;
+        border: 12px solid #ececec;
+        border-radius: 2px;
+        box-shadow: 14px 14px 0 -2px var(--color-light-grey), 14px 14px 0 0 var(--color-light-blue);
+        transition: transform .4s ease;
+    }
+
+    .postcard:nth-child(odd) .postcard-image-container {
+        transform: rotate(-2.2deg);
+    }
+
+    .postcard:nth-child(even) .postcard-image-container {
+        transform: rotate(1.8deg);
+    }
+
+    .postcard:hover .postcard-image-container {
+        transform: none;
+    }
+
+    .postcard:hover img {
+        transform: none;
+    }
+
+    .postcard-image-container::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: -28px;
+        left: calc(50% - 55px);
+        width: 110px;
+        height: 30px;
+        background: color-mix(in srgb, var(--color-light-blue) 75%, transparent);
+        transform: rotate(-3deg);
+    }
+
+    .postcard-description {
+        padding: 36px 4px 0;
+    }
+
+    .postcard-description h3::before {
+        content: "#" counter(project) " ";
+        color: var(--color-accent-text);
+        font-family: var(--font-hand);
+    }
+
+    .postcard-description-tag {
+        border: 1px solid var(--color-light-blue);
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        font-weight: normal;
+    }
+
+    /* One sticky note each for email and location */
+    .contact-box {
+        gap: 40px;
+        padding: 20px 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .contact-section {
+        align-items: center;
+        padding: 32px 28px;
+        background: var(--color-light-blue);
+        box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.45);
+        transform: rotate(-2.5deg);
+    }
+
+    .contact-section:nth-child(even) {
+        transform: rotate(2deg);
+    }
+
+    .contact-section :is(h1, p) {
+        color: var(--color-black);
+    }
+
+    .contact-section h1 {
+        font-family: var(--font-hand);
+        line-height: 1.3;
+    }
+
+    .contact-icon-container,
+    .contact-section:hover .contact-icon-container {
+        border: 2px solid var(--color-black);
+        background: none;
+        color: var(--color-black);
+    }
+
+    .contact-socials {
+        margin-top: 16px;
+    }
+
+    /* Page with an outline shifted behind it */
+    .resume-fieldset {
+        margin-right: 14px;
+        border: none;
+        border-radius: 2px;
+        background: var(--color-light-black);
+        box-shadow: 14px 14px 0 -2px var(--color-light-grey), 14px 14px 0 0 var(--color-light-blue);
+    }
+
+    .resume-margin-separation {
+        margin-bottom: 48px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 12px 20px 0;
+    }
+
+    .lower-section-title {
+        font-family: var(--font-hand);
+        font-size: clamp(1.5rem, 1.1rem + 2vw, 2.5rem);
+    }
+
+    .resume-info-section-line {
+        height: 0;
+        border: none;
+        border-top: 2px dashed var(--color-navy-blue);
+        background: none;
+    }
+
+    .resume-download-button {
+        border: 2px solid var(--color-light-blue);
+        border-radius: 2px;
+        background: none;
+        color: var(--color-white);
+    }
+
+    @media (min-width: 1025px) {
+        /* Outlined folder tabs */
+        .navbar-links li {
+            border: 2px solid var(--color-navy-blue);
+            border-bottom: none;
+            border-radius: 12px 12px 0 0;
+            background: none;
+        }
+
+        .navbar-links .activeClass {
+            border-color: var(--color-light-blue);
+            background: var(--color-light-blue);
+        }
+
+        .home-description {
+            bottom: 90px;
+            transform: rotate(-3deg);
+        }
+
+        .home-description h1 {
+            font-size: 10rem;
+            -webkit-text-stroke: 8px #ececec;
+        }
+
+        /* Sticky note overlapping the letters */
+        .home-description-typing-info {
+            width: 440px;
+            margin: -14px 0 0 36px;
+            padding: 22px 26px;
+            background: var(--color-light-blue);
+            box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.5);
+            font-size: 1.5rem;
+            text-shadow: none;
+            white-space: nowrap;
+            transform: rotate(2deg);
+        }
+
+        .home-description-typing-info :is(span, .Typewriter__cursor) {
+            color: var(--color-black);
+            text-shadow: none;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom-color: var(--color-black);
+        }
+    }
+}
+
+/* ========== Game Jam (Arcade + Scrapbook): stickers and prints on a game case ========== */
+[data-layout='gamejam'] {
+    /* Comic-book dots */
+    .background-light-grey,
+    .background-light-black {
+        background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1.5px, transparent 2px);
+        background-size: 14px 14px;
+    }
+
+    /* Slanted sticker */
+    .section-title h2 {
+        width: fit-content;
+        margin-inline: auto;
+        padding: 8px 28px;
+        border-bottom: 6px solid var(--color-navy-blue);
+        background: var(--color-light-blue);
+        clip-path: polygon(22px 0, 100% 0, calc(100% - 22px) 100%, 0 100%);
+        color: var(--color-black);
+        font-size: clamp(1.2rem, 0.75rem + 2.7vw, 2.75rem);
+        transform: rotate(-2deg);
+    }
+
+    .section-title h3 {
+        font-size: clamp(1.2rem, 1rem + 1vw, 1.6rem);
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .project-section-list {
+        gap: 56px;
+    }
+
+    .project-post-card-list {
+        grid-gap: 56px;
+        margin-top: 48px;
+    }
+
+    /* The card itself isn't clipped, because that would cut off the tape */
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+        filter: drop-shadow(4px 8px 10px rgba(0, 0, 0, 0.55));
+    }
+
+    .postcard:nth-child(odd) {
+        transform: rotate(-1.8deg);
+    }
+
+    .postcard:nth-child(even) {
+        transform: rotate(1.5deg);
+    }
+
+    .postcard:hover {
+        transform: scale(1.03);
+    }
+
+    .postcard:hover img {
+        transform: none;
+    }
+
+    /* Tape with torn ends */
+    .postcard::before,
+    .contact-box::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: -15px;
+        left: calc(50% - 60px);
+        width: 120px;
+        height: 30px;
+        background: color-mix(in srgb, var(--color-light-blue) 80%, transparent);
+        clip-path: polygon(0 0, 100% 0, 95% 25%, 100% 50%, 95% 75%, 100% 100%, 0 100%, 5% 75%, 0 50%, 5% 25%);
+        transform: rotate(-3deg);
+    }
+
+    .postcard-image-container {
+        border: 10px solid #ececec;
+        border-radius: 0;
+    }
+
+    .postcard-description {
+        padding: 18px 20px 30px;
+        border-bottom: 6px solid var(--color-light-blue);
+        background: var(--color-light-black);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 30px), calc(100% - 30px) 100%, 0 100%);
+    }
+
+    .contact-box {
+        margin-top: 16px;
+        border: none;
+        border-bottom: 6px solid var(--color-light-blue);
+        border-radius: 0;
+        background: var(--color-light-grey);
+        transform: rotate(-1.2deg);
+    }
+
+    .contact-info h1 {
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .resume-fieldset {
+        border: none;
+        border-radius: 0;
+        background: var(--color-light-black);
+        clip-path: polygon(0 0, 100% 0, 100% calc(100% - 36px), calc(100% - 36px) 100%, 0 100%);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 10px 24px;
+        border-bottom: 5px solid var(--color-light-blue);
+        background: var(--color-navy-blue);
+    }
+
+    .lower-section-title {
+        font-size: clamp(1.2rem, 0.9rem + 1.8vw, 2.1rem);
+    }
+
+    .resume-info-section-line {
+        height: 0;
+        border: none;
+        border-top: 3px dashed var(--color-navy-blue);
+        background: none;
+    }
+
+    .resume-download-button {
+        transform: rotate(-1.5deg);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            border-bottom: 4px solid var(--color-light-blue);
+        }
+
+        .navbar-logo-name {
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        /* Folder tabs with slanted sides */
+        .navbar-links {
+            gap: 0;
+        }
+
+        .navbar-links li {
+            clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 100%, 0 100%);
+            font-size: 17px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li > a {
+            padding: 14px 30px;
+        }
+
+        .home-description {
+            bottom: 120px;
+            transform: rotate(-4deg);
+        }
+
+        /* Die-cut sticker: thick white edge around the letters */
+        .home-description h1 {
+            /* Darkened so that pale accents still stand out from the edge */
+            color: color-mix(in srgb, var(--color-light-blue) 70%, var(--color-black));
+            paint-order: stroke fill;
+            font-size: 9rem;
+            line-height: 1;
+            text-shadow: none;
+            -webkit-text-stroke: 18px #ececec;
+            filter: drop-shadow(5px 8px 6px rgba(0, 0, 0, 0.6));
+        }
+
+        /* Fixed width so the strip doesn't resize while the text types */
+        .home-description-typing-info {
+            width: 19em;
+            margin-top: 10px;
+            padding: 12px 40px;
+            border-left: 14px solid var(--color-light-blue);
+            background: var(--color-light-black);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+            font-size: 1.9rem;
+            text-shadow: none;
+            white-space: nowrap;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ========== Player Select (Arcade + Outline): hollow slanted titles, numbered slots ========== */
+[data-layout='player'] {
+    /* Two slanted bars in front of the heading */
+    .section-title h2 {
+        padding-left: 0.95em;
+        background: linear-gradient(100deg,
+            transparent 0.2em,
+            var(--color-light-blue) 0.2em 0.44em,
+            transparent 0.44em 0.54em,
+            var(--color-navy-blue) 0.54em 0.68em,
+            transparent 0.68em);
+    }
+
+    .section-title h3 {
+        font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .project-post-card-list {
+        grid-gap: 28px;
+        margin-top: 36px;
+    }
+
+    .postcard-image-container {
+        height: 230px;
+    }
+
+    .postcard-description {
+        position: relative;
+        padding: 28px 20px 34px;
+    }
+
+    /* Slot number across the bottom edge of the picture */
+    .postcard-description::before {
+        content: counter(project, decimal-leading-zero);
+        position: absolute;
+        z-index: 1;
+        top: -54px;
+        right: 18px;
+        color: var(--color-light-black);
+        paint-order: stroke fill;
+        font-size: 4.5rem;
+        font-style: italic;
+        font-weight: 900;
+        line-height: 1;
+        -webkit-text-stroke: 5px var(--color-light-blue);
+    }
+
+    .postcard-description-tag {
+        border: 1px solid var(--color-light-blue);
+        background: none;
+    }
+
+    .contact-info h1 {
+        font-style: italic;
+        text-transform: uppercase;
+    }
+
+    .resume-fieldset {
+        border: none;
+        border-left: 5px solid var(--color-light-blue);
+        border-radius: 0;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 14px 20px 0;
+    }
+
+    .lower-section-title {
+        color: var(--color-light-black);
+        paint-order: stroke fill;
+        font-size: clamp(1.4rem, 0.9rem + 2.8vw, 3.5rem);
+        -webkit-text-stroke: max(1.5px, 0.045em) var(--color-light-blue);
+    }
+
+    .lower-section-title svg {
+        color: var(--color-light-blue);
+    }
+
+    .resume-info-section-line {
+        height: 5px;
+        margin: 4px 0;
+        border: none;
+        background: linear-gradient(90deg, var(--color-light-blue) 30%, var(--color-navy-blue) 30%);
+        transform: skewX(-30deg);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            border-bottom: 3px solid var(--color-light-blue);
+        }
+
+        .navbar {
+            height: 72px;
+        }
+
+        .navbar-logo-name {
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li {
+            border: none;
+            clip-path: var(--shape-slant);
+            font-size: 18px;
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li > a {
+            padding: 24px 28px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        .home-description {
+            bottom: 90px;
+        }
+
+        .home-description h1 {
+            font-size: 11rem;
+            filter: drop-shadow(8px 8px 0 var(--color-light-blue));
+        }
+
+        /* Fixed width so the bar doesn't resize while the text types */
+        .home-description-typing-info {
+            width: 20em;
+            margin-top: 20px;
+            padding: 10px 40px;
+            border-left: 14px solid var(--color-light-blue);
+            background: var(--color-light-black);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+            font-size: 2rem;
+            text-shadow: none;
+            white-space: nowrap;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ========== Mashup (all four) ==========
+   Terminal grid, prompts and tags; Scrapbook prints and sticky note; Arcade
+   slants and cut corners; Outline rail, hollow headings and numbers */
+[data-layout='mashup'] {
+    .background-light-grey,
+    .background-light-black {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
+    /* Wrapped lines start below the text, not below the prompt */
+    .section-title h2 {
+        padding-left: 1.1em;
+    }
+
+    .section-title h2::before {
+        content: ">";
+        display: inline-block;
+        width: 1.1em;
+        margin-left: -1.1em;
+        color: var(--color-light-blue);
+        font-family: var(--font-mono);
+        font-style: normal;
+        -webkit-text-stroke: 0;
+    }
+
+    .project-post-card-list {
+        grid-gap: 60px 52px;
+        margin-top: 52px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .postcard-image-container {
+        width: calc(100% - 12px);
+        height: 250px;
+        overflow: visible;
+        border: 10px solid #ececec;
+        border-radius: 0;
+        box-shadow: 12px 12px 0 -2px var(--color-light-grey), 12px 12px 0 0 var(--color-light-blue);
+        transition: transform .4s ease;
+    }
+
+    .postcard:nth-child(odd) .postcard-image-container {
+        transform: rotate(-1.6deg);
+    }
+
+    .postcard:nth-child(even) .postcard-image-container {
+        transform: rotate(1.4deg);
+    }
+
+    .postcard:hover .postcard-image-container {
+        transform: none;
+    }
+
+    .postcard:hover img {
+        transform: none;
+    }
+
+    .postcard-image-container::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: -25px;
+        left: calc(50% - 50px);
+        width: 100px;
+        height: 28px;
+        background: color-mix(in srgb, var(--color-light-blue) 75%, transparent);
+        transform: rotate(-3deg);
+    }
+
+    .postcard-description {
+        padding: 34px 0 0;
+    }
+
+    .postcard-description h3 {
+        font-size: clamp(1.2rem, 1rem + 0.8vw, 1.5rem);
+    }
+
+    .postcard-description h3::before {
+        content: counter(project, decimal-leading-zero) " / ";
+        color: var(--color-accent-text);
+        font-family: var(--font-mono);
+    }
+
+    .resume-fieldset {
+        border: 1px solid var(--color-navy-blue);
+        border-left: 5px solid var(--color-light-blue);
+        border-radius: 0;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        padding: 10px 20px;
+        background: var(--color-navy-blue);
+    }
+
+    .lower-section-title {
+        font-size: clamp(1.2rem, 0.9rem + 1.8vw, 2.1rem);
+    }
+
+    .date-location-info p {
+        font-family: var(--font-mono);
+        font-size: 0.95rem;
+    }
+
+    .resume-info-section-line {
+        height: 0;
+        border: none;
+        border-top: 2px dashed var(--color-navy-blue);
+        background: none;
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-links li {
+            clip-path: polygon(0 0, 100% 14px, 100% 100%, 0 calc(100% - 14px));
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        .home-description {
+            bottom: 90px;
+        }
+
+        .home-description h1 {
+            font-size: 10.5rem;
+        }
+
+        /* Sticky note with a typed command, overlapping the letters */
+        .home-description-typing-info {
+            width: 36ch;
+            margin: -8px 0 0 40px;
+            padding: 20px 24px;
+            background: var(--color-light-blue);
+            box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.5);
+            font-family: var(--font-mono);
+            font-size: 1.4rem;
+            text-shadow: none;
+            white-space: nowrap;
+            transform: rotate(-2deg);
+        }
+
+        .home-description-typing-info::before {
+            content: ">\00a0";
+            color: var(--color-black);
+        }
+
+        .home-description-typing-info :is(span, .Typewriter__cursor) {
+            color: var(--color-black);
+            text-shadow: none;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ========== Tight spaces (last, to win over the rules above) ========== */
+
+/* ---------- Top bars on small laptops: keep the name on one line ---------- */
+:is([data-layout='devlog'], [data-layout='bootscreen'], [data-layout='zine'], [data-layout='gamejam'], [data-layout='player']) {
+    .navbar-logo {
+        white-space: nowrap;
+    }
+
+    @media (min-width: 1025px) and (max-width: 1300px) {
+        .navbar-header-inner {
+            max-width: 92%;
+        }
+
+        .navbar-links li {
+            font-size: 15px;
+        }
+
+        .navbar-links li > a {
+            padding-inline: 18px;
+        }
+    }
+}
+
+/* ---------- Nav rail on short screens: fit all the links ---------- */
+:is([data-layout='blueprint'], [data-layout='mashup']) {
+    @media (min-width: 1025px) and (max-height: 780px) {
+        .navbar-header-inner {
+            padding: 12px 0;
+        }
+
+        .navbar-logo-name {
+            font-size: 16px;
+        }
+
+        .navbar-links li {
+            font-size: 14px;
+        }
+
+        .navbar-links li > a {
+            padding-inline: 14px;
+        }
+    }
+}

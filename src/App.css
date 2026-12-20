@@ -5,6 +5,10 @@
     --color-light-black: rgb(33, 36, 49);
     --color-navy-blue: rgb(23, 59, 108);
     --color-light-blue: rgb(20, 157, 221);
+    /* slightly lighter than --color-light-blue to reach 4.5:1 contrast on the grey background */
+    --color-accent-text: #22a3df;
+    /* icons drawn on top of --color-light-blue */
+    --color-on-accent: rgb(255, 255, 255);
     --color-white: rgb(255, 255, 255);
     --color-grey: rgb(153, 153, 153);
     --color-light-grey: #2c2f3f;
@@ -175,7 +179,7 @@ p, li {
     display: block;
     width: 60px;
     height: 6px;
-    background: #149ddd;
+    background: var(--color-light-blue);
     bottom: 0;
     left: 0;
 }

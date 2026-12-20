@@ -1,0 +1,2341 @@
+/* Alternative layouts for the ThemeSwitcher. They only use the color variables
+   from App.css, so every layout works with every color scheme. */
+
+/* ---------- Sidebar: fixed navigation column on the left ---------- */
+[data-layout='sidebar'] {
+    @media (min-width: 1025px) {
+        /* No height, because code that scrolls or places the photo allows for a top bar */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 260px;
+            max-width: none;
+            padding: 48px 0;
+            overflow-y: auto;
+            background: var(--color-light-black);
+            border-right: 1px solid var(--color-navy-blue);
+        }
+
+        .navbar {
+            flex-direction: column;
+            align-items: stretch;
+            justify-content: flex-start;
+            gap: 48px;
+            height: auto;
+        }
+
+        .navbar-logo {
+            padding: 0 28px;
+        }
+
+        .navbar-links {
+            flex-direction: column;
+        }
+
+        .navbar-links li {
+            border-bottom: none;
+            border-left: 4px solid transparent;
+        }
+
+        .navbar-links li > a {
+            padding: 14px 24px;
+        }
+
+        .navbar-links .activeClass {
+            border-left-color: var(--color-light-blue);
+            background: var(--color-light-grey);
+        }
+
+        main {
+            margin-left: 260px;
+        }
+
+        .container-inner,
+        .container-inner-no-padding,
+        .footer-container-inner {
+            max-width: 86%;
+        }
+
+        .section-title,
+        .section-title h2 {
+            text-align: left;
+        }
+
+        .project-post-card-list {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-gap: 36px;
+            align-items: stretch;
+            justify-items: start;
+        }
+
+        .postcard {
+            max-width: 620px;
+        }
+
+        .contact .align-to-center,
+        .contact-socials {
+            justify-content: flex-start;
+        }
+    }
+}
+
+/* ---------- Spotlight: big headings, projects as alternating rows ---------- */
+[data-layout='spotlight'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        display: none;
+    }
+
+    .section-title h2 {
+        text-align: left;
+        font-size: clamp(2.25rem, 1.5rem + 4vw, 4.5rem);
+        line-height: 1.1;
+    }
+
+    .section-title h2::after {
+        content: "";
+        display: block;
+        width: 72px;
+        height: 6px;
+        margin-top: 16px;
+        background: var(--color-light-blue);
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .project-section-list {
+        gap: 72px;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: minmax(0, 1fr);
+        margin-top: 40px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        border: none;
+        background: none;
+        box-shadow: none;
+    }
+
+    .contact-box {
+        border-width: 0 0 0 6px;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .resume-fieldset {
+        border: none;
+    }
+
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .resume-info-section {
+        padding: 16px 0;
+    }
+
+    @media (min-width: 769px) {
+        .container-inner {
+            max-width: min(80%, 1200px);
+        }
+
+        .container-inner:not(.home-content) {
+            padding-top: 110px;
+            padding-bottom: 110px;
+        }
+
+        .about .contact-description p {
+            font-size: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+            line-height: 1.6;
+        }
+
+        .postcard {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            align-items: center;
+        }
+
+        .postcard:nth-child(even) {
+            grid-template-columns: 2fr 3fr;
+        }
+
+        .postcard:nth-child(even) .postcard-image-container {
+            order: 1;
+        }
+
+        .postcard-image-container,
+        .postcard-image-container img {
+            height: 380px;
+        }
+
+        .postcard-image-container img {
+            width: 100%;
+        }
+
+        .postcard-description {
+            padding: 0 40px;
+        }
+
+        .postcard-description h3 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .home-description {
+            bottom: 12%;
+        }
+
+        .home-description h1 {
+            font-size: 7rem;
+            line-height: 1.1;
+        }
+    }
+}
+
+/* ---------- Gallery: floating nav, large picture tiles with text on top ---------- */
+[data-layout='gallery'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        display: none;
+    }
+
+    .about .contact-description {
+        max-width: 900px;
+        margin-inline: auto;
+        text-align: center;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: minmax(0, 1fr);
+        grid-gap: 20px;
+    }
+
+    .postcard {
+        position: relative;
+        display: flex;
+        align-items: flex-end;
+        max-width: none;
+        min-height: 440px;
+        overflow: hidden;
+        border-radius: 20px;
+        background: var(--color-black);
+    }
+
+    .postcard-image-container {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        border-radius: 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .postcard-description {
+        position: relative;
+        width: 100%;
+        padding: 110px 24px 24px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.94) 0%, rgba(0, 0, 0, 0.82) 60%, rgba(0, 0, 0, 0) 100%);
+    }
+
+    .contact-box {
+        border-width: 2px;
+        border-radius: 28px;
+        background: var(--color-light-grey);
+    }
+
+    .resume-fieldset {
+        border: none;
+        border-radius: 24px;
+        padding: 24px;
+        background: var(--color-light-black);
+    }
+
+    /* Floating the legend puts it inside the panel instead of on its edge */
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        padding: 0 20px 12px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .resume-download-button {
+        border-radius: 999px;
+    }
+
+    @media (min-width: 769px) {
+        .project-post-card-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        /* An odd number of tiles starts with a full-width one */
+        .postcard:first-child:nth-last-child(odd) {
+            grid-column: 1 / -1;
+            min-height: 520px;
+        }
+    }
+
+    /* Show two lines of the description until the tile is hovered */
+    @media (min-width: 769px) and (hover: hover) {
+        .postcard-description-body > div:last-child p {
+            display: -webkit-box;
+            overflow: hidden;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+        }
+
+        .postcard:hover .postcard-description-body > div:last-child p {
+            -webkit-line-clamp: none;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        /* No height: see the Sidebar layout */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            width: max-content;
+            max-width: calc(100% - 32px);
+            padding: 0 16px 0 32px;
+            transform: translateX(-50%);
+            border: 1px solid var(--color-navy-blue);
+            border-radius: 999px;
+            background: var(--color-light-black);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        .navbar {
+            gap: 48px;
+            height: 68px;
+        }
+
+        .navbar-links li {
+            border: none;
+            border-radius: 999px;
+        }
+
+        .navbar-links li > a {
+            padding: 10px 18px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-navy-blue);
+        }
+
+        .container-inner {
+            max-width: min(88%, 1400px);
+        }
+
+        /* Room for the floating nav */
+        .container-inner:not(.home-content) {
+            padding-top: 120px;
+        }
+
+        /* Dark fade so the text is readable over the shirt */
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 50% 0 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.6) 50%, rgba(0, 0, 0, 0) 100%);
+            pointer-events: none;
+        }
+
+        .home-description {
+            left: 0;
+            right: 0;
+            bottom: 90px;
+            align-items: center;
+        }
+    }
+}
+
+/* ---------- Split: hero text on a panel beside the photo, two-column sections ---------- */
+[data-layout='split'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        display: none;
+    }
+
+    /* Resume entries as a timeline */
+    .resume-fieldset {
+        border: none;
+    }
+
+    .lower-section-title-background::before,
+    .resume-info-section-line {
+        display: none;
+    }
+
+    .resume-list {
+        gap: 32px;
+        padding-left: 28px;
+        border-left: 3px solid var(--color-navy-blue);
+    }
+
+    .resume-list > .resume-info-section {
+        position: relative;
+    }
+
+    .resume-list > .resume-info-section::before {
+        content: "";
+        position: absolute;
+        top: 14px;
+        left: -37px;
+        width: 15px;
+        height: 15px;
+        border-radius: 50%;
+        background: var(--color-light-blue);
+    }
+
+    .postcard,
+    .postcard:hover {
+        border-width: 0 0 4px;
+        border-radius: 4px;
+    }
+
+    .postcard-image-container {
+        border-radius: 4px 4px 0 0;
+    }
+
+    .contact-box {
+        border-width: 0 0 4px;
+        border-radius: 4px;
+        background: var(--color-light-grey);
+    }
+
+    @media (min-width: 1025px) {
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 0 auto 0 0;
+            width: 46%;
+            background: var(--color-light-black);
+            border-left: 10px solid var(--color-light-blue);
+            clip-path: polygon(0 0, 100% 0, 82% 100%, 0 100%);
+        }
+
+        .home-description {
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 5.5rem;
+        }
+
+        /* Role on its own line so it stays inside the panel */
+        .home-description-typing-info {
+            flex-direction: column;
+            min-height: 2.8em;
+            font-size: clamp(1.5rem, 2.4vw, 2.5rem);
+            text-shadow: none;
+        }
+
+        /* Section heading on the left, content on the right */
+        .about .container-inner,
+        .project-section-list > div {
+            display: grid;
+            grid-template-columns: 260px minmax(0, 1fr);
+            gap: 48px;
+            align-items: start;
+        }
+
+        .about .section-title h2,
+        .project-section-list .section-title h2 {
+            text-align: left;
+        }
+
+        .about .section-title,
+        .project-section-list > div > .section-title {
+            padding-top: 16px;
+            border-top: 4px solid var(--color-light-blue);
+        }
+
+        .project-section-list {
+            gap: 64px;
+        }
+
+        .project-section-list > div > .section-title {
+            position: sticky;
+            top: 120px;
+        }
+
+        .project-post-card-list {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-gap: 32px;
+            margin: 0;
+        }
+    }
+}
+
+/* ---------- Terminal: monospace, square corners, thin lines, grid background ---------- */
+/* :where() keeps this as weak as the "p, li" rule in App.css, so the nav and
+   footer keep their own sizes */
+:where([data-layout='terminal']) :is(p, li) {
+    font-size: clamp(0.9rem, 0.85rem + 0.25vw, 1.05rem);
+    line-height: 1.6;
+}
+
+[data-layout='terminal'] {
+    /* Monospace is wider: shrink the tagline so it stays on one line on phones */
+    .navbar-logo-subtext {
+        font-size: min(12px, 2.9vw);
+        white-space: nowrap;
+    }
+
+    body {
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+    }
+
+    .background-light-grey,
+    .background-light-black {
+        background-image:
+            linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+        background-size: 32px 32px;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        border-top: 1px dashed var(--color-navy-blue);
+    }
+
+    .section-title h2 {
+        text-align: left;
+        font-size: clamp(1.4rem, 1.1rem + 1.4vw, 2rem);
+    }
+
+    .section-title h2::before {
+        content: "> ";
+        color: var(--color-light-blue);
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .section-title h3 {
+        font-size: 1.2rem;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+        grid-gap: 20px;
+        align-items: stretch;
+    }
+
+    .postcard,
+    .postcard-image-container,
+    .contact-box,
+    .contact-icon-container,
+    .resume-fieldset,
+    .resume-download-button,
+    .scroll-to-top-button {
+        border-radius: 0;
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        border-width: 1px;
+        box-shadow: none;
+    }
+
+    .postcard-image-container,
+    .postcard-image-container img {
+        height: 190px;
+        min-height: 190px;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    .postcard-description-tag {
+        padding: 0 8px;
+        border: 1px solid var(--color-navy-blue);
+        border-radius: 0;
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        color: var(--color-accent-text);
+        font-size: 13px;
+        font-weight: normal;
+    }
+
+    .contact-box {
+        border-width: 1px;
+        box-shadow: none;
+    }
+
+    .resume-fieldset {
+        border: 1px solid var(--color-navy-blue);
+    }
+
+    .lower-section-title {
+        font-size: clamp(1.3rem, 1rem + 1.2vw, 1.8rem);
+    }
+
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .resume-info-section h2 {
+        font-size: 1.15rem;
+    }
+
+    .resume-info-section-line {
+        height: 1px;
+        border: none;
+    }
+
+    @media (min-width: 1025px) {
+        .navbar {
+            height: 64px;
+        }
+
+        .navbar-logo-name {
+            font-size: 18px;
+        }
+
+        .navbar-logo-subtext {
+            font-size: 12px;
+        }
+
+        .navbar-links li {
+            font-size: 15px;
+            border-bottom: none;
+        }
+
+        .navbar-links li > a {
+            padding: 18px 12px;
+        }
+
+        .navbar-links li > a::before {
+            content: "./";
+            color: var(--color-light-blue);
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-navy-blue);
+        }
+
+        .home-description {
+            bottom: 80px;
+            padding: 24px 32px;
+            border: 1px solid var(--color-light-blue);
+            background: var(--color-light-black);
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 2.5rem;
+        }
+
+        /* Fixed width so the box doesn't resize while the text types */
+        .home-description-typing-info {
+            width: 32ch;
+            font-size: 1.4rem;
+            text-shadow: none;
+        }
+    }
+}
+
+/* ---------- Magazine: centered masthead, framed photo, serif headings, feature stories ---------- */
+[data-layout='magazine'] {
+    h1, h2, h3, legend {
+        font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        border-top: 1px solid var(--color-grey);
+    }
+
+    .section-title h2 {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+        font-size: clamp(2rem, 1.4rem + 2.5vw, 3.25rem);
+        font-weight: normal;
+        font-style: italic;
+    }
+
+    .section-title h2::before,
+    .section-title h2::after {
+        content: "";
+        flex: 1;
+        min-width: 24px;
+        height: 1px;
+        background: var(--color-grey);
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    .postcard-description {
+        padding: 16px 0;
+    }
+
+    .postcard-description-tag {
+        padding: 0;
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        color: var(--color-accent-text);
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+    }
+
+    .contact-box,
+    .resume-fieldset {
+        border-width: 1px 0;
+        border-style: solid;
+        border-color: var(--color-grey);
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .lower-section-title-legend {
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    .lower-section-title-background {
+        padding: 0;
+    }
+
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    @media (min-width: 769px) {
+        .about .contact-description p {
+            columns: 2;
+            column-gap: 48px;
+            line-height: 1.7;
+        }
+
+        .about .contact-description p::first-letter {
+            float: left;
+            padding-right: 10px;
+            color: var(--color-light-blue);
+            font: 4.2rem/0.85 Georgia, serif;
+        }
+
+        .project-post-card-list {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+            grid-gap: 40px 32px;
+        }
+
+        .postcard {
+            grid-column: span 3;
+        }
+
+        .postcard:first-child:nth-last-child(4) ~ .postcard {
+            grid-column: span 2;
+        }
+
+        /* Three or more projects: the first is the feature story */
+        .postcard:first-child:nth-last-child(n + 3) {
+            grid-column: 1 / -1;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 32px;
+            align-items: center;
+
+            .postcard-image-container,
+            .postcard-image-container img {
+                height: 440px;
+            }
+
+            h3 {
+                font-size: 2.25rem;
+            }
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .navbar {
+            flex-direction: column;
+            justify-content: center;
+            gap: 4px;
+            height: 124px;
+        }
+
+        .navbar-logo {
+            align-items: center;
+            gap: 0;
+        }
+
+        .navbar-logo-name {
+            font-size: 32px;
+            font-weight: normal;
+        }
+
+        .navbar-links li {
+            font-size: 15px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            border-bottom-width: 2px;
+        }
+
+        .navbar-links li > a {
+            padding: 8px 20px;
+        }
+
+        .home {
+            padding: 32px 10%;
+            background: var(--color-light-black);
+        }
+
+        /* The frame moves the photo down, so make it slightly larger to cover the gap */
+        .home .react-parallax-bgimage {
+            scale: 1.05;
+        }
+
+        .home-content {
+            height: calc(100svh - 190px);
+        }
+
+        .home-description {
+            left: 0;
+            bottom: 0;
+            width: 440px;
+            padding: 28px 32px 14px 0;
+            background: var(--color-light-black);
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 4rem;
+            font-weight: normal;
+            font-style: italic;
+        }
+
+        .home-description-typing-info {
+            font-size: 1.5rem;
+            text-shadow: none;
+        }
+    }
+}
+
+/* ---------- Glow: hero fades into the page, soft light, see-through cards ---------- */
+[data-layout='glow'] {
+    main {
+        background:
+            radial-gradient(circle at 10% 20%, color-mix(in srgb, var(--color-light-blue) 28%, transparent), transparent 45%) fixed,
+            radial-gradient(circle at 90% 85%, color-mix(in srgb, var(--color-navy-blue) 75%, transparent), transparent 50%) fixed,
+            var(--color-light-black) fixed;
+    }
+
+    main .background-light-grey,
+    main .background-light-black {
+        background: none;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .about .container-inner {
+        padding-bottom: 20px;
+    }
+
+    .about .contact-description {
+        max-width: 900px;
+        margin-inline: auto;
+    }
+
+    .about .contact-description,
+    .postcard,
+    .contact-box,
+    .resume-fieldset {
+        border: 1px solid color-mix(in srgb, var(--color-white) 14%, transparent);
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--color-light-black) 60%, transparent);
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    }
+
+    .about .contact-description {
+        padding: 28px 28px 8px;
+    }
+
+    .postcard {
+        overflow: hidden;
+    }
+
+    .postcard:hover {
+        border-width: 1px;
+        box-shadow: 0 0 36px color-mix(in srgb, var(--color-light-blue) 45%, transparent);
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+    }
+
+    .resume-fieldset {
+        padding: 24px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        padding: 0 20px 12px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    .contact-icon-container {
+        box-shadow: 0 0 20px color-mix(in srgb, var(--color-light-blue) 50%, transparent);
+    }
+
+    .home-content::before {
+        content: "";
+        position: absolute;
+        inset: 40% 0 0;
+        background: linear-gradient(to top, var(--color-light-black), transparent);
+        pointer-events: none;
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            border: none;
+            background: color-mix(in srgb, var(--color-light-black) 88%, transparent);
+            backdrop-filter: blur(14px);
+        }
+
+        .navbar-links li {
+            border-bottom: none;
+        }
+
+        .navbar-links .activeClass {
+            text-shadow: 0 0 14px var(--color-light-blue), 0 0 4px var(--color-light-blue);
+        }
+
+        .project-post-card-list {
+            grid-template-columns: repeat(auto-fit, minmax(320px, 400px));
+            grid-gap: 32px;
+            align-items: stretch;
+        }
+
+        .home-description {
+            left: 0;
+            right: 0;
+            bottom: 150px;
+            align-items: center;
+        }
+
+        .home-description h1 {
+            font-size: 5rem;
+            text-shadow: 0 0 40px var(--color-light-blue), 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+    }
+}
+
+/* ---------- Carousel: nav dock at the bottom, projects in sideways-scrolling rows ---------- */
+[data-layout='carousel'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        display: none;
+    }
+
+    .section-title h2 {
+        text-align: left;
+        padding-left: 18px;
+        border-left: 6px solid var(--color-light-blue);
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .project-post-card-list {
+        display: flex;
+        justify-content: flex-start;
+        align-items: stretch;
+        gap: 24px;
+        padding-bottom: 20px;
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+        scrollbar-color: var(--color-light-blue) transparent;
+    }
+
+    .postcard {
+        flex: 0 0 min(86%, 640px);
+        max-width: none;
+        overflow: hidden;
+        border-radius: 14px;
+        box-shadow: none;
+        scroll-snap-align: start;
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    .contact-box {
+        border-width: 0;
+        border-radius: 14px;
+        background: var(--color-light-grey);
+        box-shadow: none;
+    }
+
+    .resume-fieldset {
+        border: none;
+    }
+
+    .lower-section-title-background::before,
+    .resume-info-section-line {
+        display: none;
+    }
+
+    .resume-list {
+        margin-inline: 0;
+    }
+
+    .date-location-info {
+        flex-direction: column;
+    }
+
+    /* Every resume entry is its own card */
+    .resume-list > .resume-info-section {
+        padding: 20px 24px;
+        border-left: 4px solid var(--color-light-blue);
+        border-radius: 10px;
+        background: var(--color-light-black);
+    }
+
+    @media (min-width: 769px) {
+        .postcard-image-container,
+        .postcard-image-container img {
+            height: 360px;
+        }
+
+        .resume-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+        }
+    }
+
+    @media (min-width: 1025px) {
+        /* No height: see the Sidebar layout */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            width: max-content;
+            max-width: none;
+            padding: 8px;
+            transform: translateX(-50%);
+            border: 1px solid var(--color-navy-blue);
+            border-radius: 18px;
+            background: var(--color-light-black);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .navbar {
+            height: auto;
+        }
+
+        /* The dock only has room for links; the hero already introduces you */
+        .navbar > a {
+            display: none;
+        }
+
+        .navbar-links li {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .navbar-links li > a {
+            padding: 12px 22px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 0 50% 0 0;
+            background: linear-gradient(to right, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+
+        .home-description {
+            top: 50%;
+            bottom: auto;
+            transform: translateY(-50%);
+        }
+
+        .home-description h1 {
+            font-size: 6rem;
+        }
+
+        .home-description-typing-info {
+            font-size: 2rem;
+        }
+
+        /* Keep the footer above the dock */
+        .footer {
+            margin-bottom: 84px;
+        }
+    }
+}
+
+/* ---------- Arcade: game menu style, slanted shapes, cut corners, capitals ---------- */
+[data-layout='arcade'] {
+    .section-title h2,
+    .section-title h3,
+    .lower-section-title,
+    .home-description h1 {
+        font-style: italic;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .section-title h2 {
+        width: fit-content;
+        margin-inline: auto;
+        padding: 6px 36px;
+        border-bottom: 5px solid var(--color-light-blue);
+        background: var(--color-navy-blue);
+        clip-path: polygon(20px 0, 100% 0, calc(100% - 20px) 100%, 0 100%);
+    }
+
+    .project-post-card-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 400px));
+        grid-gap: 28px;
+        align-items: stretch;
+    }
+
+    .postcard,
+    .postcard:hover {
+        border-width: 0 0 5px;
+        border-radius: 0;
+        clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px));
+    }
+
+    .postcard-description {
+        padding-bottom: 32px;
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+    }
+
+    .postcard-description-tag {
+        border-radius: 0;
+        transform: skewX(-14deg);
+    }
+
+    .postcard-description-tag p {
+        transform: skewX(14deg);
+    }
+
+    .contact-box {
+        border-width: 0 0 5px;
+        border-radius: 0;
+        background: var(--color-light-grey);
+        clip-path: polygon(28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%, 0 28px);
+    }
+
+    .contact-icon-container {
+        border-radius: 0;
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    }
+
+    .resume-fieldset {
+        border: none;
+        border-left: 5px solid var(--color-light-blue);
+        border-radius: 0;
+        padding-bottom: 16px;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        margin-bottom: 16px;
+        padding: 8px 20px;
+        background: var(--color-navy-blue);
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    .resume-download-button {
+        border-radius: 0;
+        clip-path: polygon(18px 0, 100% 0, calc(100% - 18px) 100%, 0 100%);
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            border-bottom: 3px solid var(--color-light-blue);
+        }
+
+        .navbar {
+            height: 72px;
+        }
+
+        .navbar-logo-name {
+            font-style: italic;
+            text-transform: uppercase;
+        }
+
+        .navbar-links li {
+            font-size: 18px;
+            font-style: italic;
+            text-transform: uppercase;
+            border: none;
+            clip-path: polygon(16px 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+        }
+
+        .navbar-links li > a {
+            padding: 24px 28px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        .home-description {
+            bottom: 140px;
+        }
+
+        .home-description h1 {
+            font-size: 7.5rem;
+            line-height: 1;
+        }
+
+        /* One slanted bar behind the whole line, with a fixed width so it doesn't jump */
+        .home-description-typing-info {
+            width: 20em;
+            white-space: nowrap;
+            margin-top: 12px;
+            padding: 10px 40px;
+            background: var(--color-light-black);
+            border-left: 14px solid var(--color-light-blue);
+            clip-path: polygon(0 0, 100% 0, calc(100% - 28px) 100%, 0 100%);
+            font-size: 2rem;
+            text-shadow: none;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ---------- Minimal: narrow column, black and white photo, projects as a simple list ---------- */
+[data-layout='minimal'] {
+    .home .react-parallax-bgimage {
+        /* react-parallax sets its own inline filter */
+        filter: grayscale(1) brightness(0.7) !important;
+    }
+
+    .postcard-image-container img {
+        filter: grayscale(1);
+        transition: filter .4s ease;
+    }
+
+    .postcard:hover img {
+        filter: none;
+        transform: none;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before,
+    .resume-info-section-line {
+        display: none;
+    }
+
+    .section-title h2,
+    .lower-section-title {
+        color: var(--color-accent-text);
+        font-size: 1.1rem;
+        letter-spacing: 0.18em;
+        text-align: left;
+        text-transform: uppercase;
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .project-section-list {
+        gap: 48px;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: minmax(0, 1fr);
+        grid-gap: 0;
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        padding: 28px 0;
+        border: none;
+        border-top: 1px solid var(--color-navy-blue);
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .postcard-image-container {
+        border-radius: 4px;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    .postcard-description {
+        padding: 12px 0 0;
+    }
+
+    .postcard-description-tag-list {
+        padding-top: 8px;
+        gap: 4px 16px;
+    }
+
+    .postcard-description-tag {
+        padding: 0;
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        color: var(--color-grey);
+        font-size: 14px;
+        font-weight: normal;
+    }
+
+    .contact-box {
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .contact-icon-container {
+        display: none;
+    }
+
+    .contact-info h1 {
+        color: var(--color-grey);
+        font-size: 1rem;
+        font-weight: normal;
+    }
+
+    .contact-socials-icon {
+        font-size: 32px;
+    }
+
+    .resume-fieldset {
+        border: none;
+    }
+
+    .resume-list {
+        gap: 36px;
+        margin-inline: 0;
+    }
+
+    @media (min-width: 769px) {
+        .container-inner:not(.home-content),
+        .footer-container-inner {
+            max-width: min(86%, 860px);
+        }
+
+        .postcard {
+            display: grid;
+            grid-template-columns: 220px minmax(0, 1fr);
+            gap: 28px;
+            align-items: start;
+        }
+
+        .postcard-image-container,
+        .postcard-image-container img {
+            height: 140px;
+            min-height: 140px;
+        }
+
+        .postcard-description {
+            padding: 0;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        /* Tall enough for the nav to highlight Contact at the end of the page */
+        .contact .container-inner {
+            padding-bottom: 130px;
+        }
+
+        .navbar-header {
+            border-color: transparent;
+        }
+
+        .navbar {
+            height: 72px;
+        }
+
+        .navbar-logo-subtext {
+            display: none;
+        }
+
+        .navbar-links li {
+            font-size: 16px;
+            border-bottom: none;
+        }
+
+        .navbar-links .activeClass {
+            color: var(--color-accent-text);
+        }
+
+        .home-description {
+            bottom: 150px;
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 3rem;
+            font-weight: normal;
+        }
+
+        .home-description-typing-info {
+            font-size: 1.75rem;
+            text-shadow: none;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+            font-weight: normal;
+        }
+    }
+}
+
+/* ---------- Panels: every section is a rounded panel with gaps between ---------- */
+[data-layout='panels'] {
+    main.background-light-grey,
+    .navbar-header {
+        background: var(--color-black);
+    }
+
+    main .container {
+        width: auto;
+        margin: 0 12px 12px;
+        overflow: hidden;
+        border: 1px solid var(--color-navy-blue);
+        border-radius: 24px;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    /* Solid color panel */
+    .about.container {
+        background: var(--color-navy-blue);
+    }
+
+    .project-post-card-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+        grid-gap: 16px;
+        align-items: stretch;
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        padding: 10px;
+        border: none;
+        border-radius: 20px;
+        box-shadow: none;
+    }
+
+    .postcard-image-container {
+        height: 240px;
+        border-radius: 12px;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    /* Email and location as two tiles */
+    .contact-box {
+        gap: 16px;
+        padding: 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .contact-section {
+        padding: 24px 32px;
+        border-radius: 20px;
+        background: var(--color-light-grey);
+    }
+
+    .resume-fieldset {
+        padding: 20px;
+        border: none;
+        border-radius: 20px;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        padding: 0 20px 8px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    @media (min-width: 769px) {
+        /* Two rows of two instead of one project alone on a row */
+        .project-post-card-list:has(> :nth-child(4)) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-header {
+            padding: 12px;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            max-width: none;
+            padding: 0 12px 0 28px;
+            border: 1px solid var(--color-navy-blue);
+            border-radius: 20px;
+            background: var(--color-light-black);
+        }
+
+        .navbar {
+            height: 68px;
+        }
+
+        .navbar-links li {
+            border: none;
+            border-radius: 12px;
+        }
+
+        .navbar-links li > a {
+            padding: 10px 20px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-grey);
+            color: var(--color-accent-text);
+        }
+
+        .home-content {
+            height: calc(100svh - 108px);
+        }
+
+        .about .contact-description p {
+            font-size: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .home-description {
+            left: 20px;
+            bottom: 20px;
+            width: 460px;
+            padding: 28px 32px;
+            border-radius: 16px;
+            background: var(--color-light-black);
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 4rem;
+        }
+
+        .home-description-typing-info {
+            font-size: 1.5rem;
+            text-shadow: none;
+        }
+    }
+}
+
+/* ---------- Stack: project cards pile up while scrolling, headings beside the resume ---------- */
+[data-layout='stack'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: minmax(0, 1fr);
+        grid-gap: 32px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        max-width: none;
+        overflow: hidden;
+        border: none;
+        border-top: 4px solid var(--color-light-blue);
+        border-radius: 16px;
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .postcard-image-container {
+        border-radius: 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+    }
+
+    .contact-box {
+        border: none;
+        border-top: 4px solid var(--color-light-blue);
+        border-radius: 16px;
+        background: var(--color-light-grey);
+    }
+
+    .resume-fieldset {
+        border: none;
+        border-top: 1px solid var(--color-grey);
+        border-radius: 0;
+        padding-top: 24px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    @media (min-width: 1025px) {
+        .navbar-links li {
+            border-bottom: none;
+            border-top: 4px solid transparent;
+        }
+
+        .navbar-links .activeClass {
+            border-top-color: var(--color-light-blue);
+            background: var(--color-light-grey);
+        }
+
+        /* Text on a bar across the bottom of the photo */
+        .home-description {
+            left: 0;
+            right: 0;
+            bottom: 88px;
+            flex-direction: row;
+            align-items: baseline;
+            gap: 32px;
+            padding: 22px 10%;
+            background: var(--color-light-black);
+            border-top: 4px solid var(--color-light-blue);
+            text-shadow: none;
+        }
+
+        .home-description h1 {
+            font-size: 3rem;
+        }
+
+        .home-description-typing-info {
+            font-size: 2rem;
+            text-shadow: none;
+        }
+
+        .postcard {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            align-items: center;
+        }
+
+        .postcard-image-container,
+        .postcard-image-container img {
+            height: 440px;
+        }
+
+        .postcard-description {
+            padding: 32px;
+        }
+
+        .postcard-description h3 {
+            font-size: 2rem;
+        }
+
+        .resume-fieldset > .lower-section-title-legend {
+            width: 300px;
+        }
+
+        .resume-fieldset > .lower-section-title-legend + * {
+            clear: none;
+            margin: 0 0 24px 300px;
+        }
+    }
+
+    /* Only where a whole card fits on the screen; otherwise its end would stay hidden */
+    @media (min-width: 1025px) and (min-height: 660px) {
+        .postcard {
+            position: sticky;
+            top: 120px;
+        }
+
+        /* Each card stops a little lower, so the edges of the ones below stay visible */
+        .postcard:nth-child(2) { top: 136px; }
+        .postcard:nth-child(3) { top: 152px; }
+        .postcard:nth-child(4) { top: 168px; }
+    }
+}
+
+/* ---------- Mosaic: wall of pictures, details appear on hover ---------- */
+[data-layout='mosaic'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .section-title h2 {
+        font-weight: normal;
+        letter-spacing: 0.04em;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: minmax(0, 1fr);
+        grid-gap: 6px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        max-width: none;
+        min-height: 360px;
+        overflow: hidden;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .postcard-image-container {
+        position: absolute;
+        inset: 0;
+        height: auto;
+        border-radius: 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .postcard-description {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 360px;
+        padding: 24px;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.92) 0%, rgba(0, 0, 0, 0.78) 65%, rgba(0, 0, 0, 0.1) 100%);
+    }
+
+    .contact-box {
+        border: none;
+        box-shadow: none;
+    }
+
+    .contact-icon-container {
+        background: none;
+        color: var(--color-light-blue);
+    }
+
+    .contact-section:hover .contact-icon-container {
+        background: none;
+        color: var(--color-white);
+    }
+
+    .resume-fieldset {
+        border: none;
+    }
+
+    .resume-info-section-line {
+        width: 48px;
+        margin: 6px 0;
+    }
+
+    @media (min-width: 769px) {
+        .project-section-list {
+            max-width: 100%;
+            padding-left: 6px;
+            padding-right: 6px;
+        }
+
+        .project-post-card-list {
+            grid-template-columns: repeat(6, minmax(0, 1fr));
+        }
+
+        .postcard {
+            grid-column: span 3;
+        }
+
+        .postcard:first-child:nth-last-child(3),
+        .postcard:first-child:nth-last-child(3) ~ .postcard {
+            grid-column: span 2;
+        }
+    }
+
+    @media (hover: hover) {
+        .postcard-description {
+            background: rgba(0, 0, 0, 0.82);
+            opacity: 0;
+            transition: opacity .35s ease;
+        }
+
+        .postcard:hover .postcard-description {
+            opacity: 1;
+        }
+    }
+
+    @media (min-width: 769px) {
+        .resume-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 36px 56px;
+        }
+
+        .date-location-info {
+            flex-direction: column;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        /* No height: see the Sidebar layout */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            inset: 0 0 auto;
+            max-width: none;
+            padding: 0 32px;
+            background: color-mix(in srgb, var(--color-light-black) 78%, transparent);
+            backdrop-filter: blur(10px);
+        }
+
+        .navbar {
+            height: 64px;
+        }
+
+        .navbar-logo-subtext {
+            display: none;
+        }
+
+        .navbar-links li {
+            font-size: 17px;
+            border: none;
+        }
+
+        .navbar-links .activeClass {
+            color: var(--color-accent-text);
+        }
+
+        .container-inner:not(.home-content) {
+            padding-top: 110px;
+        }
+
+        /* Small greeting, large role */
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+
+        .home-description {
+            left: 32px;
+            bottom: 48px;
+        }
+
+        .home-description h1 {
+            color: var(--color-light-blue);
+            font-size: 1.75rem;
+        }
+
+        .home-description-typing-info {
+            flex-direction: column;
+            min-height: 2.7em;
+            font-size: clamp(3rem, 5.5vw, 5.5rem);
+            line-height: 1.15;
+        }
+
+        .home-description-typing-info > span:first-child {
+            font-size: 1.75rem;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom: none;
+        }
+    }
+}
+
+/* ---------- Scrapbook: tilted photo prints, tape, sticky notes, handwriting ---------- */
+[data-layout='scrapbook'] {
+    .section-title h2,
+    .lower-section-title,
+    .home-description h1 {
+        font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    }
+
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after {
+        border-top: 3px dashed var(--color-navy-blue);
+    }
+
+    /* Highlighter stroke behind the heading */
+    .section-title h2 {
+        width: fit-content;
+        margin-inline: auto;
+        padding: 0 20px;
+        background: linear-gradient(to top, transparent 12%, var(--color-navy-blue) 12%, var(--color-navy-blue) 48%, transparent 48%);
+    }
+
+    .project-post-card-list {
+        margin-top: 40px;
+        grid-gap: 56px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        position: relative;
+        border: none;
+        border-radius: 3px;
+    }
+
+    .postcard:nth-child(odd) {
+        transform: rotate(-1.6deg);
+    }
+
+    .postcard:nth-child(even) {
+        transform: rotate(1.3deg);
+    }
+
+    .postcard:hover {
+        transform: rotate(0) scale(1.02);
+    }
+
+    .postcard:hover img {
+        transform: none;
+    }
+
+    /* Tape */
+    .postcard::before {
+        content: "";
+        position: absolute;
+        z-index: 2;
+        top: -14px;
+        left: calc(50% - 55px);
+        width: 110px;
+        height: 28px;
+        background: color-mix(in srgb, var(--color-light-blue) 75%, transparent);
+        transform: rotate(-2deg);
+    }
+
+    .postcard-image-container {
+        border: 12px solid #ececec;
+        border-radius: 3px 3px 0 0;
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+        min-height: 100%;
+        height: 100%;
+    }
+
+    .contact-box {
+        border: none;
+        border-radius: 3px;
+        background: var(--color-light-grey);
+        transform: rotate(-1deg);
+    }
+
+    /* Notebook page with a margin line */
+    .resume-fieldset {
+        padding: 16px 16px 24px;
+        border: none;
+        border-left: 6px double var(--color-light-blue);
+        border-radius: 3px;
+        background: var(--color-light-black);
+    }
+
+    .resume-fieldset > .lower-section-title-legend {
+        float: left;
+        width: 100%;
+        padding: 0 20px 8px;
+    }
+
+    .resume-fieldset > .lower-section-title-legend + * {
+        clear: both;
+    }
+
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .resume-info-section-line {
+        height: 0;
+        border: none;
+        border-top: 2px dashed var(--color-navy-blue);
+        background: none;
+    }
+
+    @media (min-width: 1025px) {
+        /* Links as folder tabs standing on the bottom edge of the bar */
+        .navbar {
+            align-items: stretch;
+        }
+
+        .navbar > * {
+            align-self: flex-end;
+        }
+
+        .navbar > a {
+            align-self: center;
+        }
+
+        .navbar-links {
+            gap: 6px;
+        }
+
+        .navbar-links li {
+            border: none;
+            border-radius: 12px 12px 0 0;
+            background: var(--color-light-grey);
+        }
+
+        .navbar-links li > a {
+            padding: 14px 20px;
+        }
+
+        .navbar-links .activeClass {
+            background: var(--color-light-blue);
+            color: var(--color-black);
+        }
+
+        /* Sticky note */
+        .home-description {
+            bottom: 170px;
+            width: 430px;
+            padding: 36px 32px 44px;
+            background: var(--color-light-blue);
+            box-shadow: 6px 10px 24px rgba(0, 0, 0, 0.5);
+            text-shadow: none;
+            transform: rotate(-3deg);
+        }
+
+        .home-description h1 {
+            font-size: 3.5rem;
+        }
+
+        .home-description-typing-info {
+            font-size: 1.5rem;
+            text-shadow: none;
+        }
+
+        .home-description :is(h1, .home-description-typing-info, .Typewriter__cursor) {
+            color: var(--color-black);
+            text-shadow: none;
+        }
+
+        .Typewriter__wrapper {
+            border-bottom-color: var(--color-black);
+        }
+    }
+}
+
+/* ---------- Outline: hollow giant headings, vertical nav rail, numbered projects ---------- */
+[data-layout='outline'] {
+    .about-container-inner-border-style::before,
+    .about-container-inner-border-style::after,
+    .lower-section-title-background::before {
+        display: none;
+    }
+
+    .section-title h2 {
+        /* Filled with the page color and painted over the stroke, because the
+           letters are made of overlapping shapes that would show inside */
+        color: var(--color-light-black);
+        paint-order: stroke fill;
+        font-size: clamp(2.5rem, 1.2rem + 5.5vw, 6.5rem);
+        line-height: 1.05;
+        text-align: left;
+        text-transform: uppercase;
+        -webkit-text-stroke: 4px var(--color-light-blue);
+    }
+
+    .projects .section-title h2 {
+        color: var(--color-light-grey);
+    }
+
+    .contact .align-to-center,
+    .contact-socials {
+        justify-content: flex-start;
+    }
+
+    .project-section-list {
+        counter-reset: project;
+        gap: 80px;
+    }
+
+    .project-post-card-list {
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+        grid-gap: 56px;
+        margin-top: 40px;
+    }
+
+    .postcard,
+    .postcard:hover {
+        counter-increment: project;
+        max-width: 560px;
+        border: none;
+        border-radius: 0;
+        background: none;
+        box-shadow: none;
+    }
+
+    .project-post-card-list {
+        justify-items: start;
+    }
+
+    /* Outline shifted behind the picture */
+    .postcard-image-container {
+        width: calc(100% - 14px);
+        overflow: visible;
+        border-radius: 0;
+        box-shadow: 14px 14px 0 -2px var(--color-light-grey), 14px 14px 0 0 var(--color-light-blue);
+    }
+
+    .postcard-image-container img {
+        width: 100%;
+        height: 100%;
+    }
+
+    .postcard:hover img {
+        transform: translate(6px, 6px);
+    }
+
+    .postcard-description {
+        padding: 32px 0 0;
+    }
+
+    .postcard-description h3::before {
+        content: counter(project, decimal-leading-zero) " / ";
+        color: var(--color-accent-text);
+    }
+
+    .postcard-description-tag {
+        border: 1px solid var(--color-light-blue);
+        background: none;
+    }
+
+    .postcard-description-tag p {
+        font-weight: normal;
+    }
+
+    .contact-box {
+        padding: 20px 0;
+        border: none;
+        box-shadow: none;
+    }
+
+    .contact-icon-container {
+        border: 2px solid var(--color-light-blue);
+        background: none;
+    }
+
+    .resume-fieldset {
+        border: none;
+    }
+
+    .resume-fieldset > .lower-section-title-legend .lower-section-title {
+        text-transform: uppercase;
+        font-size: clamp(2rem, 1.2rem + 3vw, 4rem);
+    }
+
+    .lower-section-title svg {
+        color: var(--color-light-blue);
+    }
+
+    .resume-download-button {
+        border: 2px solid var(--color-light-blue);
+        border-radius: 0;
+        background: none;
+        color: var(--color-white);
+    }
+
+    @media (min-width: 769px) {
+        /* Two rows of two instead of one project alone on a row */
+        .project-post-card-list:has(> :nth-child(4)) {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (min-width: 1025px) {
+        /* No height: see the Sidebar layout */
+        .navbar-header {
+            height: 0;
+            border: none;
+        }
+
+        .navbar-header-inner {
+            position: fixed;
+            inset: 0 auto 0 0;
+            width: 84px;
+            max-width: none;
+            padding: 28px 0;
+            overflow-y: auto;
+            background: var(--color-light-black);
+            border-right: 1px solid var(--color-light-blue);
+        }
+
+        /* Sideways text that reads from bottom to top */
+        .navbar {
+            height: 100%;
+            min-height: max-content;
+            flex-direction: row-reverse;
+            justify-content: space-between;
+            align-items: center;
+            writing-mode: vertical-rl;
+            transform: rotate(180deg);
+        }
+
+        .navbar-logo-subtext {
+            display: none;
+        }
+
+        .navbar-links {
+            flex-direction: row-reverse;
+        }
+
+        .navbar-links li {
+            font-size: 16px;
+            border: none;
+        }
+
+        .navbar-links li > a {
+            padding: 16px 28px;
+        }
+
+        .navbar-links .activeClass {
+            border-right: 4px solid var(--color-light-blue);
+        }
+
+        main {
+            margin-left: 84px;
+        }
+
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 35% 0 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+
+        .home-description {
+            bottom: 70px;
+        }
+
+        .home-description h1 {
+            color: var(--color-light-black);
+            paint-order: stroke fill;
+            font-size: 11rem;
+            line-height: 1;
+            text-shadow: none;
+            text-transform: uppercase;
+            -webkit-text-stroke: 6px var(--color-white);
+        }
+    }
+}

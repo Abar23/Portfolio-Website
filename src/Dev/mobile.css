@@ -1,0 +1,932 @@
+/* Phone and tablet versions (<=1024px) of the parts that layouts.css and
+   blends.css only style on desktop: top bar, hamburger button, slide-out menu and
+   the text on the home photo. Covers Terminal, Scrapbook, Arcade, Outline and the
+   blends. Imported after those files, so it wins over their rules. The first block
+   also applies to the layouts in games.css, worlds.css, worlds2.css and worlds3.css. */
+
+@media (max-width: 1024px) {
+
+/* ========== Shared by all of them ========== */
+:is([data-layout='terminal'], [data-layout='scrapbook'], [data-layout='arcade'], [data-layout='outline'],
+    [data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='zine'],
+    [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup'],
+    [data-layout='pixel'], [data-layout='hud'], [data-layout='quest'], [data-layout='souls'],
+    [data-layout='cyberpunk'], [data-layout='stardew'], [data-layout='gears'], [data-layout='halo'], [data-layout='tekken'],
+    [data-layout='lastofus'], [data-layout='borderlands'], [data-layout='cod'], [data-layout='cronos'], [data-layout='residentevil'], [data-layout='outlast'],
+    [data-layout='terraria'], [data-layout='dota'], [data-layout='isaac'], [data-layout='amnesia'], [data-layout='windwaker'], [data-layout='botw']) {
+
+    /* ----- Top bar. Its height stays the same, because the hero and the section links depend on it ----- */
+    .navbar-header {
+        border-bottom-color: var(--color-light-blue);
+    }
+
+    .navbar-logo-name {
+        font-size: min(18px, 4.4vw);
+        white-space: nowrap;
+    }
+
+    .navbar-logo-subtext {
+        font-size: min(12px, 2.9vw);
+        white-space: nowrap;
+    }
+
+    /* ----- Hamburger: the shape is drawn behind the button, so it can't clip the focus ring ----- */
+    .navbar-smallscreen-toggle {
+        background: none;
+    }
+
+    /* The component turns its own focus ring off inline */
+    .navbar-smallscreen-toggle .hamburger-react:focus-visible {
+        outline: 2px solid var(--color-white) !important;
+        outline-offset: 4px;
+    }
+
+    .navbar-smallscreen-toggle::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: var(--color-light-blue);
+    }
+
+    /* ----- Menu ----- */
+    .navbar-smallscreen-overlay {
+        padding-inline: 20px;
+        border-right: 1px solid var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-overlay-links {
+        display: grid;
+        gap: 10px;
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding: 13px 16px;
+    }
+
+    .navbar-smallscreen-overlay-links svg {
+        flex-shrink: 0;
+        font-size: 0.85em;
+    }
+
+    .navbar-smallscreen-overlay-icon-text {
+        gap: 14px;
+    }
+
+    /* ----- Text on the photo ----- */
+    .home-description {
+        z-index: 1;
+        bottom: 56px;
+    }
+
+    .home-description h1 {
+        line-height: 1.1;
+    }
+
+    /* "I'm a" above the role. The longest role fits on one line, so nothing moves while it types */
+    .home-description-typing-info {
+        flex-direction: column;
+        max-width: 420px;
+        font-size: clamp(1.1rem, 6vw, 1.75rem);
+        line-height: 1.35;
+        white-space: nowrap;
+    }
+
+    .home-description-typing-info::after {
+        display: none;
+    }
+
+    .Typewriter__wrapper {
+        border-bottom: none;
+    }
+
+    @media (min-width: 769px) {
+        .home-description {
+            right: 40px;
+            left: 40px;
+        }
+
+        /* Home.css only darkens the bottom of the photo on phones */
+        .home-content::before {
+            content: "";
+            position: absolute;
+            inset: 50% 0 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+    }
+}
+
+/* ========== Parts used by several layouts ========== */
+
+/* ---------- Terminal: monospace menu, "./" links, bars like lines of code ---------- */
+:is([data-layout='terminal'], [data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='mashup']) {
+    .navbar-logo-subtext,
+    .navbar-smallscreen-overlay-links {
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        font-size: 20px;
+    }
+
+    .navbar-smallscreen-overlay-links span::before {
+        content: "./";
+        color: var(--color-light-blue);
+    }
+
+    /* Each bar is two halves: 1-2 top, 3-4 middle, 5-6 bottom. Changed only
+       while closed, because the open X is made of the same pieces */
+    .hamburger-react[aria-expanded='false'] > div:nth-child(4) {
+        width: 4px !important;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(6) {
+        width: 9px !important;
+    }
+}
+
+:is([data-layout='terminal'], [data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint']) {
+    .home-description-typing-info {
+        font-size: clamp(0.95rem, 5.4vw, 1.5rem);
+    }
+}
+
+/* ---------- Background patterns continue in the top bar and the menu ---------- */
+:is([data-layout='terminal'], [data-layout='devlog'], [data-layout='blueprint'], [data-layout='mashup'])
+    :is(.navbar-header, .navbar-smallscreen-overlay) {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 24px 24px;
+}
+
+[data-layout='bootscreen'] :is(.navbar-header, .navbar-smallscreen-overlay) {
+    background-image: repeating-linear-gradient(rgba(255, 255, 255, 0.035) 0 2px, transparent 2px 5px);
+}
+
+[data-layout='gamejam'] :is(.navbar-header, .navbar-smallscreen-overlay) {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, transparent 2px);
+    background-size: 14px 14px;
+}
+
+/* ---------- Scrapbook: handwriting, and hand-drawn bars on a tilted note ---------- */
+:is([data-layout='scrapbook'], [data-layout='devlog'], [data-layout='zine']) {
+    .navbar-logo-name,
+    .navbar-smallscreen-overlay-links {
+        font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+    }
+}
+
+:is([data-layout='scrapbook'], [data-layout='zine'], [data-layout='gamejam']) {
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-black);
+    }
+
+    /* The halves turn around the point where they meet, so each bar stays whole */
+    .hamburger-react[aria-expanded='false'] > div {
+        height: 3px !important;
+        border-radius: 2px;
+        transform-origin: left center;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(odd) {
+        transform-origin: right center;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(-n + 2) {
+        transform: rotate(-7deg) !important;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(n + 3) {
+        transform: rotate(5deg) !important;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(n + 5) {
+        transform: rotate(-4deg) !important;
+    }
+
+    .navbar-smallscreen-overlay-socials li:first-child {
+        transform: rotate(-5deg);
+    }
+
+    .navbar-smallscreen-overlay-socials li:last-child {
+        transform: rotate(4deg);
+    }
+}
+
+/* ---------- Arcade: slanted capitals and slanted bars ---------- */
+:is([data-layout='arcade'], [data-layout='bootscreen'], [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup']) {
+    .navbar-header {
+        box-shadow: 0 2px 0 var(--color-light-blue);
+    }
+
+    .navbar-logo-name,
+    .navbar-smallscreen-overlay-links span {
+        font-style: italic;
+        font-weight: 900;
+        text-transform: uppercase;
+    }
+
+    /* Thick bars, each shifted to follow the slant */
+    .hamburger-react[aria-expanded='false'] > div {
+        height: 4px !important;
+        border-radius: 0;
+        transform: skewX(-20deg) !important;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(-n + 2) {
+        transform: translateX(3px) skewX(-20deg) !important;
+    }
+
+    .hamburger-react[aria-expanded='false'] > div:nth-child(n + 5) {
+        transform: translateX(-3px) skewX(-20deg) !important;
+    }
+
+    .navbar-smallscreen-overlay-socials {
+        transform: skewX(-10deg);
+    }
+}
+
+:is([data-layout='arcade'], [data-layout='bootscreen'], [data-layout='gamejam'], [data-layout='player']) {
+    /* Slanted bar behind the typed line */
+    .home-description-typing-info {
+        margin-top: 10px;
+        padding: 10px 28px 10px 16px;
+        border-left: 10px solid var(--color-light-blue);
+        background: var(--color-light-black);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 24px) 100%, 0 100%);
+        text-shadow: none;
+    }
+}
+
+:is([data-layout='arcade'], [data-layout='bootscreen'], [data-layout='gamejam']) {
+    /* Menu items as slanted bars */
+    .navbar-smallscreen-overlay-links li {
+        background: var(--color-light-black);
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-inline: 26px;
+    }
+}
+
+/* ---------- Outline: hollow "Hello!" and hollow menu items that fill in when active ---------- */
+:is([data-layout='outline'], [data-layout='blueprint'], [data-layout='zine'], [data-layout='player'], [data-layout='mashup']) {
+    .home-description h1 {
+        color: var(--color-light-black);
+        paint-order: stroke fill;
+        font-size: clamp(3.75rem, 21vw, 8.5rem);
+        line-height: 1;
+        text-shadow: none;
+        text-transform: uppercase;
+        -webkit-text-stroke: max(3px, 0.045em) var(--color-white);
+    }
+}
+
+:is([data-layout='outline'], [data-layout='blueprint'], [data-layout='player'], [data-layout='mashup']) {
+    .navbar-smallscreen-overlay-links span {
+        color: var(--color-light-grey);
+        paint-order: stroke fill;
+        font-size: 1.25em;
+        font-weight: 900;
+        text-transform: uppercase;
+        -webkit-text-stroke: 2px var(--color-white);
+    }
+
+    .navbar-smallscreen-overlay-links .activeClassMobileText {
+        color: var(--color-light-blue);
+        -webkit-text-stroke: 0;
+    }
+}
+
+/* ---------- Items drawn on the accent color ---------- */
+:is([data-layout='scrapbook'], [data-layout='arcade'], [data-layout='bootscreen'], [data-layout='zine'],
+    [data-layout='gamejam'], [data-layout='mashup']) {
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        background: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) :is(svg, span) {
+        color: var(--color-black);
+        -webkit-text-stroke: 0;
+    }
+
+    .navbar-smallscreen-overlay-links .activeClassMobileText::before {
+        color: var(--color-black);
+    }
+}
+
+/* ========== Terminal ========== */
+[data-layout='terminal'] {
+    .navbar-logo-name::before {
+        content: "> ";
+        color: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        border: 1px solid var(--color-light-blue);
+        background: var(--color-light-black);
+    }
+
+    .navbar-smallscreen-overlay-links {
+        gap: 0;
+        border: 1px solid var(--color-navy-blue);
+        background: var(--color-light-black);
+    }
+
+    .navbar-smallscreen-overlay-links li + li {
+        border-top: 1px solid var(--color-navy-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        background: var(--color-navy-blue);
+    }
+
+    /* Bordered window */
+    .home-description {
+        max-width: 420px;
+        padding: 18px 20px;
+        border: 1px solid var(--color-light-blue);
+        background: var(--color-light-black);
+        text-shadow: none;
+    }
+
+    .home-description h1 {
+        font-size: 2.25rem;
+    }
+
+    .home-description-typing-info {
+        text-shadow: none;
+    }
+}
+
+/* ========== Scrapbook ========== */
+[data-layout='scrapbook'] {
+    .navbar-header {
+        border-bottom: 1px dashed var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.5);
+        transform: rotate(5deg);
+    }
+
+    /* Notebook edge with paper tabs */
+    .navbar-smallscreen-overlay {
+        border-right: 6px double var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border-radius: 3px 12px 12px 3px;
+        background: var(--color-light-black);
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4);
+        font-size: 22px;
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(odd) {
+        transform: rotate(-1.5deg);
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(even) {
+        transform: rotate(1.2deg);
+    }
+
+    /* Sticky note */
+    .home-description {
+        max-width: 380px;
+        padding: 20px 24px 28px;
+        background: var(--color-light-blue);
+        box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.5);
+        text-shadow: none;
+        transform: rotate(-2.5deg);
+    }
+
+    .home-description h1 {
+        font-size: 2.75rem;
+        line-height: 1.4;
+    }
+
+    .home-description :is(h1, .home-description-typing-info, .Typewriter__cursor) {
+        color: var(--color-black);
+        text-shadow: none;
+    }
+}
+
+/* ========== Arcade ========== */
+[data-layout='arcade'] {
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-black);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        inset: 2px -5px;
+        clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    }
+
+    .home-description h1 {
+        font-size: clamp(3.5rem, 19vw, 7.5rem);
+        line-height: 1;
+    }
+}
+
+/* ========== Outline ========== */
+[data-layout='outline'] {
+    .navbar-logo-name {
+        text-transform: uppercase;
+    }
+
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        border: 2px solid var(--color-light-blue);
+        border-radius: 50%;
+        background: none;
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-block: 8px;
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border-left: 4px solid transparent;
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        border-left-color: var(--color-light-blue);
+    }
+}
+
+/* ========== Dev Log (Terminal + Scrapbook) ========== */
+[data-layout='devlog'] {
+    .navbar-logo-name::before {
+        content: "> ";
+        color: var(--color-light-blue);
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+    }
+
+    /* A small tilted terminal window with a title bar */
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-white);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        border: 1px solid var(--color-light-blue);
+        background: linear-gradient(var(--color-light-blue), var(--color-light-blue)) top / 100% 7px no-repeat, var(--color-navy-blue);
+        box-shadow: 2px 4px 8px rgba(0, 0, 0, 0.5);
+        transform: rotate(4deg);
+    }
+
+    .navbar-smallscreen-overlay {
+        border-right: 6px double var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border: 1px solid var(--color-navy-blue);
+        border-top-width: 7px;
+        background: var(--color-light-black);
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-block: 8px;
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(odd) {
+        transform: rotate(-1.2deg);
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(even) {
+        transform: rotate(1deg);
+    }
+
+    .navbar-smallscreen-overlay-links span::before {
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        border-color: var(--color-light-blue);
+    }
+
+    /* Terminal window taped to the photo */
+    .home-description {
+        max-width: 420px;
+        padding: 40px 20px 20px;
+        border: 1px solid var(--color-light-blue);
+        background:
+            radial-gradient(circle at 16px 14px, var(--color-light-blue) 4px, transparent 5px) no-repeat,
+            radial-gradient(circle at 32px 14px, var(--color-grey) 4px, transparent 5px) no-repeat,
+            radial-gradient(circle at 48px 14px, var(--color-grey) 4px, transparent 5px) no-repeat,
+            linear-gradient(var(--color-navy-blue), var(--color-navy-blue)) top / 100% 28px no-repeat,
+            var(--color-light-black);
+        box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.5);
+        text-shadow: none;
+        transform: rotate(-2deg);
+    }
+
+    .home-description::before {
+        content: "";
+        position: absolute;
+        top: -14px;
+        left: calc(50% - 50px);
+        width: 100px;
+        height: 27px;
+        background: color-mix(in srgb, var(--color-light-blue) 80%, transparent);
+        transform: rotate(-2deg);
+    }
+
+    .home-description h1 {
+        font-size: 2.5rem;
+        line-height: 1.4;
+    }
+
+    .home-description-typing-info {
+        text-shadow: none;
+    }
+}
+
+/* ========== Boot Screen (Terminal + Arcade) ========== */
+[data-layout='bootscreen'] {
+    .navbar-logo-name::before {
+        content: "> ";
+        color: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-white);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        inset: 3px -6px;
+        border-left: 7px solid var(--color-light-blue);
+        background: var(--color-navy-blue);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border-left: 7px solid var(--color-navy-blue);
+        clip-path: polygon(0 0, 100% 0, calc(100% - 16px) 100%, 0 100%);
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-inline: 16px;
+    }
+
+    .home-description h1 {
+        font-size: clamp(3.5rem, 20vw, 7rem);
+        line-height: 1.1;
+        text-shadow: 4px 4px 0 var(--color-navy-blue), 6px 6px 14px #000000;
+    }
+
+    .home-description-typing-info {
+        background: repeating-linear-gradient(rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 5px), var(--color-light-black);
+    }
+
+    .home-description-typing-info > span:first-child::before {
+        content: "> ";
+        color: var(--color-light-blue);
+    }
+}
+
+/* ========== Blueprint (Terminal + Outline) ========== */
+[data-layout='blueprint'] {
+    .navbar-header {
+        border-bottom: 1px dashed var(--color-light-blue);
+    }
+
+    .navbar-logo-name {
+        text-transform: uppercase;
+    }
+
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-light-blue);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        border: 1px dashed var(--color-light-blue);
+        background: none;
+    }
+
+    .navbar-smallscreen-overlay {
+        border-right-style: dashed;
+    }
+
+    .navbar-smallscreen-overlay-links {
+        gap: 0;
+        border-block: 1px dashed var(--color-navy-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li + li {
+        border-top: 1px dashed var(--color-navy-blue);
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-inline: 4px;
+    }
+
+    .navbar-smallscreen-overlay-links span::before {
+        -webkit-text-stroke: 0;
+    }
+
+    /* Corner marks */
+    .home-description {
+        --mark: linear-gradient(var(--color-white) 0 0);
+        max-width: 480px;
+        padding: 14px 18px 18px;
+        background:
+            var(--mark) 0 0 / 22px 2px,
+            var(--mark) 0 0 / 2px 22px,
+            var(--mark) 100% 0 / 22px 2px,
+            var(--mark) 100% 0 / 2px 22px,
+            var(--mark) 0 100% / 22px 2px,
+            var(--mark) 0 100% / 2px 22px,
+            var(--mark) 100% 100% / 22px 2px,
+            var(--mark) 100% 100% / 2px 22px;
+        background-repeat: no-repeat;
+    }
+
+    .home-description h1 {
+        font-size: clamp(3.5rem, 20vw, 7.5rem);
+        line-height: 1.1;
+    }
+}
+
+/* ========== Zine (Scrapbook + Outline) ========== */
+[data-layout='zine'] {
+    /* Highlighter stroke behind the name */
+    .navbar-logo-name {
+        padding-inline: 4px;
+        margin-left: -4px;
+        background: linear-gradient(to top, transparent 10%, var(--color-navy-blue) 10%, var(--color-navy-blue) 48%, transparent 48%);
+    }
+
+    /* Sticky note with an outline shifted behind it */
+    .navbar-smallscreen-toggle::before {
+        inset: 2px 4px 4px 2px;
+        box-shadow: 5px 5px 0 -1.5px var(--color-light-black), 5px 5px 0 0 var(--color-light-blue);
+        transform: rotate(-4deg);
+    }
+
+    .navbar-smallscreen-overlay-links {
+        gap: 14px;
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border: 2px solid var(--color-light-blue);
+        font-size: 21px;
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-block: 9px;
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(odd) {
+        transform: rotate(-1.8deg);
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(even) {
+        transform: rotate(1.4deg);
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        box-shadow: 7px 7px 0 -2px var(--color-light-grey), 7px 7px 0 0 var(--color-light-blue);
+    }
+
+    .home-description {
+        transform: rotate(-3deg);
+    }
+}
+
+/* ---------- Zine and Mashup: sticky note overlapping the hollow letters ---------- */
+:is([data-layout='zine'], [data-layout='mashup']) {
+    .home-description-typing-info {
+        max-width: 360px;
+        margin: -6px 0 0 12px;
+        padding: 12px 18px;
+        background: var(--color-light-blue);
+        box-shadow: 5px 8px 18px rgba(0, 0, 0, 0.5);
+        text-shadow: none;
+        transform: rotate(2deg);
+    }
+
+    .home-description-typing-info :is(span, .Typewriter__cursor) {
+        color: var(--color-black);
+        text-shadow: none;
+    }
+}
+
+/* ========== Game Jam (Arcade + Scrapbook) ========== */
+[data-layout='gamejam'] {
+    /* Name on a slanted sticker */
+    .navbar-logo-name {
+        padding: 2px 16px;
+        margin-left: -6px;
+        background: var(--color-light-blue);
+        clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        color: var(--color-black);
+        font-size: min(16px, 4vw);
+        transform: rotate(-1.5deg);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        inset: 2px -5px;
+        border-bottom: 5px solid var(--color-navy-blue);
+        clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+        transform: rotate(-4deg);
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        border-bottom: 5px solid var(--color-navy-blue);
+        font-size: 22px;
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(odd) {
+        transform: rotate(-2deg);
+    }
+
+    .navbar-smallscreen-overlay-links li:nth-child(even) {
+        transform: rotate(1.5deg);
+    }
+
+    .home-description {
+        transform: rotate(-3deg);
+    }
+
+    /* Die-cut sticker */
+    .home-description h1 {
+        color: color-mix(in srgb, var(--color-light-blue) 70%, var(--color-black));
+        paint-order: stroke fill;
+        font-size: clamp(3.5rem, 19vw, 7.5rem);
+        line-height: 1;
+        text-shadow: none;
+        -webkit-text-stroke: 0.12em #ececec;
+        filter: drop-shadow(4px 6px 5px rgba(0, 0, 0, 0.6));
+    }
+}
+
+/* ========== Player Select (Arcade + Outline) ========== */
+[data-layout='player'] {
+    /* Two slanted bars in front of the name */
+    .navbar-logo-name {
+        padding-left: 1.2em;
+        background: linear-gradient(100deg,
+            transparent 0.2em,
+            var(--color-light-blue) 0.2em 0.5em,
+            transparent 0.5em 0.65em,
+            var(--color-navy-blue) 0.65em 0.85em,
+            transparent 0.85em);
+    }
+
+    /* Cut corners with a thin line: a smaller copy of the shape on top */
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-light-blue);
+        --shape: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+
+    .navbar-smallscreen-toggle::before {
+        clip-path: var(--shape);
+    }
+
+    .navbar-smallscreen-toggle::after {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset: 2px;
+        background: var(--color-light-black);
+        clip-path: var(--shape);
+    }
+
+    /* Numbered slots */
+    .navbar-smallscreen-overlay-links {
+        counter-reset: slot;
+        gap: 4px;
+    }
+
+    .navbar-smallscreen-overlay-links li {
+        counter-increment: slot;
+        font-size: 22px;
+    }
+
+    .navbar-smallscreen-overlay-links li > a {
+        padding-inline: 20px;
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        background: linear-gradient(100deg,
+            var(--color-light-blue) 10px,
+            transparent 10px 14px,
+            var(--color-navy-blue) 14px);
+        clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+    }
+
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) :is(svg, span) {
+        color: var(--color-white);
+        -webkit-text-stroke: 0;
+    }
+
+    .navbar-smallscreen-overlay-icon-text::after {
+        content: counter(slot, decimal-leading-zero);
+        margin-left: auto;
+        color: var(--color-accent-text);
+        font-size: 0.8em;
+        font-style: italic;
+        font-weight: bold;
+    }
+
+    li:has(.activeClassMobileText) .navbar-smallscreen-overlay-icon-text::after {
+        color: var(--color-white);
+    }
+
+    .navbar-smallscreen-overlay-icon-text {
+        width: 100%;
+    }
+
+    .home-description h1 {
+        filter: drop-shadow(5px 5px 0 var(--color-light-blue));
+    }
+}
+
+/* ========== Mashup (all four) ========== */
+[data-layout='mashup'] {
+    .navbar-logo-name::before {
+        content: "> ";
+        color: var(--color-light-blue);
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+        font-style: normal;
+    }
+
+    .navbar-smallscreen-toggle {
+        --color-on-accent: var(--color-black);
+    }
+
+    .navbar-smallscreen-toggle::before {
+        inset: 0 -5px;
+        clip-path: polygon(25% 0, 75% 0, 100% 50%, 75% 100%, 25% 100%, 0 50%);
+    }
+
+    .navbar-smallscreen-overlay-links {
+        gap: 4px;
+    }
+
+    .navbar-smallscreen-overlay-links span {
+        font-family: "Roboto Slab", sans-serif;
+    }
+
+    .navbar-smallscreen-overlay-links span::before {
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+        font-size: 0.8em;
+        font-style: normal;
+        -webkit-text-stroke: 0;
+    }
+
+    /* The active link is on a sticky note */
+    .navbar-smallscreen-overlay-links li:has(.activeClassMobileText) {
+        box-shadow: 4px 6px 14px rgba(0, 0, 0, 0.45);
+        transform: rotate(-2deg);
+    }
+
+    .home-description-typing-info {
+        max-width: 400px;
+        font-family: "Cascadia Code", Consolas, Menlo, ui-monospace, monospace;
+        font-size: clamp(0.9rem, 5vw, 1.4rem);
+        transform: rotate(-2deg);
+    }
+
+    .home-description-typing-info > span:first-child::before {
+        content: "> ";
+    }
+}
+
+/* ========== Phones held sideways: small enough to stay left of the face (last, to win) ========== */
+@media (max-height: 500px) and (orientation: landscape) {
+    :is([data-layout='terminal'], [data-layout='scrapbook'], [data-layout='arcade'], [data-layout='outline'],
+        [data-layout='devlog'], [data-layout='bootscreen'], [data-layout='blueprint'], [data-layout='zine'],
+        [data-layout='gamejam'], [data-layout='player'], [data-layout='mashup']) {
+        .home-description {
+            bottom: 28px;
+            left: 24px;
+            max-width: min(320px, 42vw);
+        }
+
+        .home-description h1 {
+            font-size: min(4.25rem, 9vw);
+        }
+
+        .home-description-typing-info {
+            max-width: min(300px, 40vw);
+            font-size: min(1.15rem, 2.4vw);
+        }
+    }
+
+    :is([data-layout='terminal'], [data-layout='scrapbook'], [data-layout='devlog']) .home-description h1 {
+        font-size: 2rem;
+    }
+}
+
+}

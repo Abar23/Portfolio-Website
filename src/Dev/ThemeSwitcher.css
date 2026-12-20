@@ -1,0 +1,88 @@
+/* Fixed colors on purpose: the panel should look the same in every scheme */
+.theme-switcher {
+    position: fixed;
+    right: 16px;
+    bottom: 90px; /* clear of the scroll-to-top button */
+    z-index: 500;
+    width: 250px;
+    max-height: calc(100vh - 106px);
+    overflow-y: auto;
+    padding: 6px;
+    border: 1px solid #55555c;
+    border-radius: 10px;
+    background: #101012;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
+    color: #f4f4f5;
+    font: 13px/1.2 system-ui, sans-serif;
+}
+
+.theme-switcher button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 5px 8px;
+    border: none;
+    border-radius: 6px;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.theme-switcher .theme-switcher-toggle {
+    justify-content: space-between;
+    font-weight: 600;
+}
+
+.theme-switcher button:hover {
+    background: #26262a;
+}
+
+.theme-switcher button[aria-pressed="true"] {
+    background: #3a3a40;
+}
+
+.theme-switcher-swatches {
+    display: flex;
+    flex-shrink: 0;
+    overflow: hidden;
+    border: 1px solid #55555c;
+    border-radius: 4px;
+}
+
+.theme-switcher-swatches span {
+    width: 13px;
+    height: 16px;
+}
+
+.theme-switcher-heading {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 8px 4px;
+    color: #a1a1a8;
+    font-size: 12px;
+}
+
+.theme-switcher-blend {
+    margin-left: auto;
+    color: #a1a1a8;
+    font-size: 11px;
+}
+
+.theme-switcher-layouts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+}
+
+.theme-switcher .theme-switcher-random {
+    justify-content: center;
+    margin-top: 6px;
+    border: 1px solid #55555c;
+}
+
+.theme-switcher .theme-switcher-layouts button {
+    padding: 5px 6px;
+}
