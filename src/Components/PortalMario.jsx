@@ -1,7 +1,7 @@
 import { React, useEffect } from 'react'
 import { ProjectContentContainer } from "./ProjectContentContainer";
-import { Contact } from './Contact.js'
-import { Footer } from './Footer.js';
+import { Contact } from './Contact'
+import { Footer } from './Footer';
 import Images from '../Constants/Images.js'
 
 // Import Swiper React components

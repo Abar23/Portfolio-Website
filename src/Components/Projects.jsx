@@ -1,6 +1,6 @@
 import React from 'react'
 import Images from '../Constants/Images.js'
-import Postcard from './Postcard.js'
+import Postcard from './Postcard'
 import '../Styles/Projects.css';
 
 export const Projects = React.forwardRef((props, refs) => {
