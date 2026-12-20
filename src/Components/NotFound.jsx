@@ -2,7 +2,7 @@ import React, { useEffect, useCallback } from 'react';
 import { useNavigate } from "react-router-dom";
 import '../Styles/NotFound.css';
 
-export const NotFound = (props) => {
+export const NotFound = ({ setViewingResume }) => {
 
   const navigate = useNavigate();
 
@@ -11,7 +11,7 @@ export const NotFound = (props) => {
   }, [navigate])
 
   useEffect(() => {
-    props.setViewingResume(true);
+    setViewingResume(true);
 
     window.document.body.style.overflow = 'hidden';
 
@@ -20,14 +20,14 @@ export const NotFound = (props) => {
       behavior: 'instant'
     })
     
-    window.setTimeout(redirectToHome, 5000);
+    const redirectTimer = window.setTimeout(redirectToHome, 5000);
 
     return () => {
-      props.setViewingResume(false);
+      setViewingResume(false);
       window.document.body.style.overflow = 'auto';
-      clearTimeout(redirectToHome);
+      window.clearTimeout(redirectTimer);
     };
-  }, [props, redirectToHome]);
+  }, [setViewingResume, redirectToHome]);
 
   return (
     <div className='contact container background-light-black'>
