@@ -4,7 +4,7 @@ import React from 'react';
 
 export const Flourish = () => (
     <svg className='re-flourish' viewBox='0 0 110 50' aria-hidden='true'>
-        <path d='M108 30C84 44 56 40 40 26 28 15 14 14 8 22c-5 7 2 15 10 12 7-3 5-12-2-11M96 32C70 32 58 10 36 8 22 7 14 12 12 16M70 37C50 48 26 46 18 40M84 35c8-10 2-22-10-20-9 2-9 13 0 13 6 0 7-7 2-8M60 34C44 34 40 20 26 20' />
+        <path d='M108 30C84 44 56 40 40 26 28 15 14 14 8 22c-5 7 2 15 10 12 7-3 5-12-2-11M93 36C70 35 58 10 36 8 22 7 14 12 11 19M71 38.5C50 48 26 46 18 40M84 37.7c8-10 2-22-10-20-9 2-9 13 0 13 6 0 7-7 2-8M60 36.7C44 35 40 20 26 20' />
     </svg>
 );
 
@@ -36,21 +36,31 @@ const Acanthus = ({ x, y, angle, size }) => (
     </g>
 );
 
+// Everything grows out of the corner and stays joined to it. This is the upright
+// half; the other one is its mirror image over the diagonal.
 const SCROLLS = [
-    // Ribs that fan out of the corner
-    'M10 190C22 150 26 128 20 96', 'M10 190C32 156 44 140 46 116', 'M10 190C40 164 62 152 84 132', 'M10 190C46 174 70 166 92 162', 'M10 190C50 184 76 184 108 182',
-    // Spirals
-    'M20 96C22 70 52 64 62 84 70 102 50 118 38 106 30 96 42 86 50 93', 'M92 162C84 136 106 118 124 130 140 142 128 164 112 156 102 148 110 136 119 141',
-    'M18 92C6 74 10 52 22 44', 'M108 182C130 194 148 190 160 180', 'M62 84C72 76 80 84 76 92', 'M124 130C122 118 112 112 106 118'
+    // From the corner up into a spiral
+    'M12 188C30 160 20 130 20 104 20 84 34 72 50 72 68 72 78 86 76 100 74 114 60 120 50 114 40 108 42 94 52 94',
+    // From that stem up along the bar, into a small curl
+    'M20 108C18 70 22 44 38 44 51 44 53 58 43 59',
+    // From the stem in the diagonal to the bottom of the spiral
+    'M40 160C46 146 42 128 53 115.5'
 ];
+const DIAGONAL = 'M12 188L62 138';
 
-// x, y, angle, size
-const LEAVES = [
-    [22, 46, 14, 0.82], [14, 20, -6, 0.42], [36, 72, 62, 0.46],
-    [158, 182, 76, 0.82], [184, 188, 96, 0.42], [132, 170, 28, 0.46],
-    [84, 114, 44, 0.86], [26, 128, 30, 0.5], [76, 176, 60, 0.5]
-];
-const BEADS = [[50, 92], [119, 141], [76, 92], [106, 118], [16, 8], [194, 188]];
+// x, y, angle, size; each one has its root on a stem or on the end of the bar
+const LEAVES = [[22, 137, 48, 0.5], [66, 76, 52, 0.5], [24, 56, 24, 0.5], [12.5, 46, 26, 0.75]];
+const BEADS = [[52, 94], [43, 59]];
+
+const CornerHalf = () => (
+    <>
+        <path className='re-bar' d='M10 44H15V190H10Z' />
+        {SCROLLS.map((d) => <path key={d} className='re-rib' d={d} />)}
+        {SCROLLS.map((d) => <path key={d} className='re-rib-light' d={d} />)}
+        {LEAVES.map(([x, y, angle, size]) => <Acanthus key={`${x} ${y}`} x={x} y={y} angle={angle} size={size} />)}
+        {BEADS.map(([x, y]) => <circle key={x} className='re-bead' cx={x} cy={y} r='3.6' />)}
+    </>
+);
 
 export const Corner = () => (
     <svg className='re-corner' viewBox='0 0 200 200' aria-hidden='true'>
@@ -68,11 +78,12 @@ export const Corner = () => (
                 <stop offset='1' stopColor='#c98f55' />
             </linearGradient>
         </defs>
-        <path className='re-bar' d='M4 24H9V191H176V196H4Z' />
-        {SCROLLS.map((d) => <path key={d} className='re-rib' d={d} />)}
-        {SCROLLS.map((d) => <path key={d} className='re-rib-light' d={d} />)}
-        {LEAVES.map(([x, y, angle, size]) => <Acanthus key={`${x} ${y}`} x={x} y={y} angle={angle} size={size} />)}
-        {BEADS.map(([x, y]) => <circle key={x} className='re-bead' cx={x} cy={y} r='2.6' />)}
+        <CornerHalf />
+        <g transform='matrix(0 -1 -1 0 200 200)'><CornerHalf /></g>
+        <path className='re-rib' d={DIAGONAL} />
+        <path className='re-rib-light' d={DIAGONAL} />
+        <Acanthus x={60} y={140} angle={45} size={0.8} />
+        <circle className='re-boss' cx='12.5' cy='187.5' r='8' />
     </svg>
 );
 
@@ -90,19 +101,19 @@ const shaft = (length, width) => {
 
 // From the longest row to the shortest one on top
 const ROWS = [
-    { count: 11, from: 150, to: 66, width: 9.5, start: -52, end: -108 },
-    { count: 10, from: 108, to: 48, width: 9.5, start: -49, end: -112 },
-    { count: 9, from: 72, to: 34, width: 9, start: -45, end: -116 },
-    { count: 7, from: 42, to: 22, width: 8, start: -40, end: -122 }
+    { count: 11, from: 168, to: 78, width: 9.5, start: -52, end: -108 },
+    { count: 10, from: 124, to: 60, width: 9.5, start: -49, end: -112 },
+    { count: 9, from: 86, to: 44, width: 9, start: -45, end: -116 },
+    { count: 7, from: 54, to: 32, width: 8, start: -40, end: -122 }
 ];
 
+// Every line starts on the crown, the shield or another line
 const MANTLING = [
-    // Leaves around the crown
-    'M170 118C150 96 126 104 122 124 120 140 138 146 142 134 144 126 136 122 132 127M122 124C110 120 104 130 108 138M128 110C120 100 110 104 110 112M146 102C142 90 130 90 128 98M162 108C162 94 152 90 146 94',
-    'M134 152C118 158 116 178 130 184 142 186 146 172 136 170M130 184C124 196 132 208 144 204',
+    // Leaves beside the crown
+    'M180 124C166 100 140 98 138 113M160 106C156 92 144 88 137 95',
     // Beasts holding the shield, as scrollwork
-    'M138 236C112 226 86 238 84 262 84 280 104 286 110 272 112 262 100 258 98 266M84 262C68 258 58 270 64 282M92 242C82 230 68 234 66 244M112 230C106 216 92 216 88 226M106 278C86 300 88 326 112 336 130 340 138 322 124 316 114 314 112 324 118 326M88 304C72 304 66 318 74 328M94 326C82 336 86 350 98 352M120 338C118 352 130 360 140 354M130 300C112 294 104 306 110 314M140 262C126 258 118 268 122 278',
-    'M66 284C56 296 60 310 70 312M110 338C96 352 70 350 62 338 56 326 70 318 76 328'
+    'M140 236C112 226 86 238 84 262 84 280 104 286 110 272 112 262 100 258 98 266M84 262C68 258 58 270 64 282M92 242C82 230 68 234 66 244M106 278C86 300 88 326 112 336 130 340 138 322 124 316 114 314 112 324 118 326M92 304C72 304 66 318 74 328M94 326C82 336 86 350 98 352M120 338C118 352 130 362 146 364.5M164 302C150 294 136 304 133 324M146 262C126 256 116 268 122 279',
+    'M64 282C54 296 60 310 72 313M112 336C96 352 70 350 62 338 56 326 70 318 76 328'
 ];
 
 const Half = () => (
@@ -111,14 +122,14 @@ const Half = () => (
             const t = i / (count - 1);
             const length = from + (to - from) * t;
             return (
-                <g key={`${from} ${i}`} transform={`translate(${148 - 4 * t} ${146 + 44 * t}) rotate(${start + (end - start) * t})`}>
+                <g key={`${from} ${i}`} transform={`translate(${174 - 26 * t} ${152 + 48 * t}) rotate(${start + (end - start) * t})`}>
                     <path className='re-feather' d={feather(length, width)} />
                     <path className='re-barb' d={shaft(length, width)} />
                 </g>
             );
         }))}
         {/* Antler, tapering to its points */}
-        <path className='re-ink' d='M187 100C181 86 165 79 159 63 153 46 160 28 149 6 165 26 161 45 167 58 173 70 188 79 193 100ZM162 64C148 58 141 44 142 28 147 43 154 50 162 54ZM158 38C149 31 146 21 147 12 151 22 154 27 159 30ZM172 72C181 59 176 44 182 28 186 46 184 62 178 76Z' />
+        <path className='re-ink' d='M187 110V100C181 86 165 79 159 63 153 46 160 28 149 6 165 26 161 45 167 58 173 70 188 79 193 100V110ZM162 64C148 58 141 44 142 28 147 43 154 50 162 54ZM158 38C149 31 146 21 147 12 151 22 154 27 159 30ZM172 72C181 59 176 44 182 28 186 46 184 62 178 76Z' />
         {MANTLING.map((d) => <path key={d} strokeWidth='2.6' d={d} />)}
     </>
 );
@@ -129,10 +140,11 @@ export const Crest = () => (
         <Half />
         <g transform='translate(400 0) scale(-1 1)'><Half /></g>
         {/* Crown */}
-        <path className='re-ink' transform='translate(200 118) scale(1.15) translate(-200 -168)' fillRule='evenodd' d='M180 186H220V192H180ZM181 183C174 168 178 158 188 160 190 154 196 152 200 156 204 152 210 154 212 160 222 158 226 168 219 183ZM186 179H192C186 172 186 166 189 164 181 163 181 171 186 179ZM196 179H204C206 170 204 163 200 161 196 163 194 170 196 179ZM208 179H214C219 171 219 163 211 164 214 166 214 172 208 179ZM198 154V150H195V147H198V144H202V147H205V150H202V154Z' />
-        <path strokeWidth='3' d='M200 200C236 200 252 224 252 256 252 292 228 314 200 330 172 314 148 292 148 256 148 224 164 200 200 200ZM200 208C230 208 243 228 243 256 243 286 224 306 200 320 176 306 157 286 157 256 157 228 170 208 200 208Z' />
+        <path className='re-ink' transform='translate(200 118) scale(1.15) translate(-200 -168)' d='M180 182H220V192H180ZM198 158V150H195V147H198V144H202V147H205V150H202V158Z' />
+        <path className='re-ink' transform='translate(200 118) scale(1.15) translate(-200 -168)' fillRule='evenodd' d='M181 183C174 168 178 158 188 160 190 154 196 152 200 156 204 152 210 154 212 160 222 158 226 168 219 183ZM186 179H192C186 172 186 166 189 164 181 163 181 171 186 179ZM196 179H204C206 170 204 163 200 161 196 163 194 170 196 179ZM208 179H214C219 171 219 163 211 164 214 166 214 172 208 179Z' />
+        <path className='re-shield' d='M200 146C240 146 264 172 264 214 264 268 236 308 200 334 164 308 136 268 136 214 136 172 160 146 200 146ZM200 155C234 155 255 178 255 214 255 262 231 298 200 323 169 298 145 262 145 214 145 178 166 155 200 155Z' />
         <path strokeWidth='2.5' d='M112 352q88 40 176 0v24q-88 40-176 0zM112 352l-22 20 22 4M288 352l22 20-22 4' />
-        <text className='re-initials' x='200' y='276' textAnchor='middle'>AB</text>
+        <text className='re-initials' x='200' y='252' textAnchor='middle'>AB</text>
         <text className='re-script' x='200' y='428' textAnchor='middle'>The Right Honourable</text>
         <text className='re-black-letter' x='200' y='453' textAnchor='middle'>~ Programmer ~</text>
         <text className='re-signature' x='200' y='490' textAnchor='middle'>Anthony Bartholomew</text>

@@ -30,6 +30,10 @@ const getVisibleSection = () => document.querySelector('.projects')
     : undefined;
 
 const scrollToSection = (name) => {
+    if (name === 'home') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        return;
+    }
     const section = document.querySelector(`.${name}`);
     const header = document.querySelector('.navbar-header');
     if (section && header) {
@@ -45,6 +49,7 @@ export const GameProvider = ({ children }) => {
     const unplayed = useRef([]);
     const afterSwitch = useRef(null);
 
+    // A new game starts at the top of the home page; leaving one keeps your place
     const switchTo = useCallback(async (next) => {
         // loadingTime: how long the screen shows before and after the switch behind it
         const { Loading: Screen, loadingTime = [700, 500] } = (next ?? game)?.slots ?? {};
@@ -54,7 +59,10 @@ export const GameProvider = ({ children }) => {
             setLoadingScreen({ Screen, leaving: !next });
             await wait(loadingTime[0]);
         }
-        const section = getVisibleSection();
+        const section = next ? 'home' : getVisibleSection();
+        if (next && !/^#?\/?$/.test(window.location.hash)) {
+            window.location.hash = '#/';
+        }
         afterSwitch.current = { section, focus: next ? '.game-exit' : '.game-random' };
         setGame(next);
         saveGame(next?.id);

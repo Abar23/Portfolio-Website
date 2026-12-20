@@ -556,9 +556,14 @@
         fill: url(#re-bar);
     }
 
-    .re-bead {
+    :is(.re-bead, .re-boss) {
         fill: #d9a468;
         stroke: #1a0d05;
+    }
+
+    .re-boss {
+        fill: url(#re-bar);
+        stroke-width: 1.5;
     }
 
     :is(.re-rib, .re-rib-light, .re-glint) {
@@ -569,9 +574,8 @@
     }
 
     .re-rib-light {
-        stroke: #8a5d2e;
-        stroke-width: 1.3;
-        transform: translate(-1.2px, -1.6px);
+        stroke: #bd8445;
+        stroke-width: 2.2;
     }
 
     .re-glint {
@@ -703,7 +707,8 @@
         flex-direction: column;
         width: 100%;
         height: 100%;
-        padding: 11px 11px 6px;
+        /* Keeps the print clear of the scooped corners, which have the same size on every card */
+        padding: 15px 15px 7px;
         border: none;
         background: none;
         color: var(--re-ink);
@@ -726,7 +731,6 @@
 
     .re-empty {
         justify-content: flex-end;
-        min-height: 130px;
     }
 
     /* A dark print with its left edge rolled up, like the recipes */
@@ -739,7 +743,7 @@
     .re-print img {
         display: block;
         width: 100%;
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9; /* like most of the screenshots */
         object-fit: cover;
         filter: grayscale(1) sepia(0.25) contrast(1.1) brightness(0.86);
     }
@@ -763,7 +767,7 @@
         justify-content: space-between;
         gap: 5px;
         min-height: 42px;
-        margin: 8px -5px 0;
+        margin: 8px -8px 0;
         padding: 3px 4px 0 2px;
         border-top: 1px solid #75664c;
         text-align: right;
@@ -777,6 +781,7 @@
     .re-price > span {
         display: -webkit-box;
         overflow: hidden;
+        padding-bottom: 2px; /* letters like g */
         -webkit-box-orient: vertical;
         -webkit-line-clamp: 2;
         line-clamp: 2;
@@ -939,6 +944,12 @@
         stroke: none;
     }
 
+    /* Covers the wings and scrolls that grow out from behind it */
+    .re-crest .re-shield {
+        fill: #5e1c1b;
+        stroke-width: 3;
+    }
+
     .re-crest .re-barb {
         stroke: #6a2220;
         stroke-width: 1.2;
@@ -950,7 +961,7 @@
     }
 
     .re-initials {
-        font: italic 50px var(--re-serif);
+        font: italic 62px var(--re-serif);
     }
 
     .re-script {
@@ -1272,18 +1283,6 @@
         pointer-events: none;
     }
 
-    .re-objective {
-        position: absolute;
-        top: 34px;
-        left: 0;
-        padding: 9px 120px 9px max(20px, 10vw);
-        border-block: 1px solid;
-        border-image: linear-gradient(90deg, rgba(210, 220, 222, 0.55), transparent) 1;
-        background: linear-gradient(90deg, rgba(5, 8, 10, 0.85) 50%, transparent);
-        color: #eef2f2;
-        font-size: 1.1rem;
-    }
-
     .home-description {
         bottom: 120px;
         text-shadow: none;
@@ -1466,6 +1465,11 @@
             align-items: center;
         }
 
+        /* The empty spaces are as tall as the goods */
+        .re-wares {
+            grid-auto-rows: 1fr;
+        }
+
         /* Shoulder buttons around the menu names */
         .nav-key {
             margin: 0 8px;
@@ -1546,13 +1550,21 @@
             gap: 20px;
         }
 
+        .re-catalogue .re-tabs > div {
+            min-width: 180px;
+        }
+
+        /* Three wider cards in a row, so the prints stay readable */
+        .re-wares {
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+        }
+
         .re-wares button {
-            font-size: 0.74rem;
+            font-size: 0.8rem;
         }
 
         .re-price {
             gap: 2px;
-            margin-inline: -7px;
         }
 
         .re-wares .re-coin {
@@ -1635,12 +1647,6 @@
         }
 
         /* ---------- Over the photo ---------- */
-        .re-objective {
-            top: 16px;
-            padding: 6px 60px 6px 20px;
-            font-size: 0.95rem;
-        }
-
         .home-description {
             right: 20px;
             bottom: 76px;
@@ -1715,8 +1721,99 @@
             margin-top: 20px;
         }
 
+        /* What is selected stays in view, between the menu and the items */
+        .resume-fieldset .re-case {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resume-fieldset .re-description {
+            position: sticky;
+            z-index: 1;
+            top: calc(var(--navbar-mobile-height) + 8px);
+            order: 1;
+            width: 100%;
+            margin-top: 14px;
+            padding: 6px 12px 8px;
+            background: #0a0e10;
+            line-height: 1.35;
+        }
+
+        .resume-fieldset .re-description h3 {
+            font-size: 1.15rem;
+        }
+
+        .resume-fieldset .re-description p {
+            font-size: 0.85rem;
+        }
+
+        .resume-fieldset .re-grid-size {
+            order: 2;
+            width: 100%;
+            margin-top: 12px;
+        }
+
         .re-grid {
-            --cols: 6;
+            --cols: 8;
+        }
+
+        /* Smaller items, so that the whole case fits on a phone's screen: the
+           main weapons take two spaces and the others one */
+        @container (max-width: 640px) {
+            .re-grid {
+                --cols: 6;
+                --gap: 5px;
+                min-height: calc(3 * var(--cell) + 2 * var(--gap));
+            }
+
+            .re-grid [data-size='large'] {
+                grid-row: auto;
+            }
+
+            .re-grid [data-size='wide'] {
+                grid-column: auto;
+            }
+
+            .re-grid button,
+            .re-grid [data-size='large'] button {
+                gap: 2px;
+                font-size: 0.8rem;
+            }
+
+            .re-grid svg,
+            .re-grid :is([data-size='wide'], [data-size='large']) svg {
+                width: 46px;
+                max-height: 46px;
+            }
+
+            .re-grid [data-size='wide'] svg {
+                width: 60px;
+            }
+
+            .re-grid [data-direction] button::before {
+                width: 44px;
+                height: 44px;
+            }
+
+            .re-grid [data-direction] button::after {
+                top: 3px;
+                left: 3px;
+                width: 20px;
+                height: 20px;
+            }
+        }
+
+        @container (max-width: 440px) {
+            .re-grid {
+                --cols: 4;
+            }
+        }
+
+        @container (max-width: 290px) {
+            .re-grid button,
+            .re-grid [data-size='large'] button {
+                font-size: 0.72rem;
+            }
         }
 
         /* ---------- The shop ---------- */
@@ -1749,7 +1846,7 @@
         }
 
         .re-wares {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             grid-auto-flow: dense;
         }
 
@@ -1823,8 +1920,8 @@
 
 @media (max-width: 600px) {
     [data-layout='residentevil'] {
-        .re-grid {
-            --cols: 3;
+        .re-wares {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
 
         .re-tabs {

@@ -171,6 +171,7 @@ export const Navbar = (props) => {
                 <div className='navbar-smallscreen-toggle no-highlight'>
                     <Hamburger size={27} color='var(--color-on-accent)' easing="ease" duration={0.85} toggled={mobileNavbar} onToggle={handleMobileToggle} label={mobileNavbar ? 'Close menu' : 'Open menu'} />
                 </div>
+                {mobileNavbar && <div className='navbar-smallscreen-backdrop' onClick={handleMobileToggle} />}
                 <div className='navbar-smallscreen-overlay hide'>
                     <ul className='navbar-smallscreen-overlay-links p-nav-link-text'>
                         {!props.viewingResume && (
