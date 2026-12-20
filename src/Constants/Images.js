@@ -2,6 +2,8 @@
 import MandelBuld from '../Assets/MandelBulb.webp';
 import DungeonsOfAvarice from '../Assets/Dungeons Of Avarice.webp';
 import ProfessionalPhoto from '../Assets/Professional Photo.webp';
+// Centre 760x804 crop of the photo: all that a portrait screen shows of it
+import ProfessionalPhotoPortrait from '../Assets/Professional Photo Portrait.webp';
 import BoidsBirds from '../Assets/Boids Birds.webp';
 import PortalMario from '../Assets/Portal Mario.webp';
 import OpenglCoursework from '../Assets/OpenGL Coursework.webp';
@@ -15,6 +17,7 @@ const Images = {
     MandelBuld, 
     DungeonsOfAvarice,
     ProfessionalPhoto,
+    ProfessionalPhotoPortrait,
     BoidsBirds,
     PortalMario,
     OpenglCoursework,

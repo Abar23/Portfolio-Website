@@ -13,6 +13,9 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@350&display=swap" />
+    <!-- Hero photo: preloaded so it doesn't wait for the JS. Keep the files and media in step with Home.jsx -->
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="(max-aspect-ratio: 3/4)" href="/src/Assets/Professional%20Photo%20Portrait.webp" />
+    <link rel="preload" as="image" type="image/webp" fetchpriority="high" media="not all and (max-aspect-ratio: 3/4)" href="/src/Assets/Professional%20Photo.webp" />
     <title>Anthony Bartholomew - Full Stack, Graphics, Game Programmer</title>
 </head>
 
