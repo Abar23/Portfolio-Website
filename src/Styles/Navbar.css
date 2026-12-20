@@ -52,7 +52,7 @@
 .activeClass {
     color: var(--color-white);
     font-size: bold;
-    border-bottom: 4px solid #149ddd;
+    border-bottom: 4px solid var(--color-light-blue);
 }
 
 .activeClassMobileIcon {

@@ -2,25 +2,32 @@
 
 :root {
     --color-black: rgb(0, 0, 0);
-    --color-light-black: rgb(33, 36, 49);
-    --color-navy-blue: rgb(23, 59, 108);
-    --color-light-blue: rgb(20, 157, 221);
+    --color-light-black: #17181b;
+    --color-navy-blue: #2b4a78;
+    --color-light-blue: #4a90f0;
+    /* accent-colored text */
+    --color-accent-text: #4a90f0;
+    /* icons drawn on top of --color-light-blue */
+    --color-on-accent: rgb(255, 255, 255);
     --color-white: rgb(255, 255, 255);
-    --color-grey: rgb(153, 153, 153);
-    --color-light-grey: #2c2f3f;
+    --color-grey: #a0a4ab;
+    --color-light-grey: #212327;
     --color-powder-blue: rgb(182, 208, 226);
-    --color-pastel-teal: rgb(17, 169, 168);
-    --color-pastel-purple: rgb(154, 127, 174);
-    --color-pastel-orange: rgb(238, 158, 45);
-    --color-pastel-green: rgb(158, 203, 145);
-    --color-pastel-red: rgb(210, 100, 102);
 
-    /* Darker pastels for label backgrounds: white text needs 4.5:1 contrast */
-    --color-label-teal: rgb(13, 128, 128);
-    --color-label-purple: rgb(129, 107, 146);
-    --color-label-orange: rgb(157, 104, 30);
-    --color-label-green: rgb(95, 122, 87);
-    --color-label-red: rgb(182, 86, 88);
+    /* Lines and labels. The names are from an older palette; every color is now a
+       blue, purple, grey or green */
+    --color-pastel-teal: #5b9bea;
+    --color-pastel-purple: #a583e6;
+    --color-pastel-orange: #98a1af;
+    --color-pastel-green: #6fb0be;
+    --color-pastel-red: #56bd85;
+
+    /* Darker versions for label backgrounds: white text needs 4.5:1 contrast */
+    --color-label-teal: #2563a8;
+    --color-label-purple: #7046b0;
+    --color-label-orange: #59616e;
+    --color-label-green: #3f6f7a;
+    --color-label-red: #257a4e;
 
     /* Height of the mobile top bar (<=1024px), not counting its 1px borders */
     --navbar-mobile-height: 64px;
@@ -175,7 +182,7 @@ p, li {
     display: block;
     width: 60px;
     height: 6px;
-    background: #149ddd;
+    background: var(--color-light-blue);
     bottom: 0;
     left: 0;
 }

@@ -8,6 +8,9 @@ import { IoIosPaper } from 'react-icons/io';
 import { Link as RouterLink } from 'react-router-dom';
 import '../Styles/Navbar.css';
 
+// Desktop top bar height (76px) plus its 5px of borders.
+const DESKTOP_BAR_OFFSET = -81;
+
 // Mobile top bar height (--navbar-mobile-height) plus its 2px of borders,
 // so section links stop below the bar.
 const MOBILE_BAR_OFFSET = -66;
@@ -104,22 +107,22 @@ export const Navbar = (props) => {
                             {!props.viewingResume &&
                                 (<>
                                     <li className='homeNavLink underline'>
-                                        <Link to='home' href='#/' offset={-90} spy={true} smooth={true} duration={100}>
+                                        <Link to='home' href='#/' offset={DESKTOP_BAR_OFFSET} spy={true} smooth={true} duration={100}>
                                             Home
                                         </Link>
                                     </li>
                                     <li className=' aboutNavLink underline'>
-                                        <Link to='about' href='#/' offset={-90} spy={true} smooth={true} duration={100}>
+                                        <Link to='about' href='#/' offset={DESKTOP_BAR_OFFSET} spy={true} smooth={true} duration={100}>
                                             About
                                         </Link>
                                     </li>
                                     <li className='projectsNavLink underline'>
-                                        <Link to='projects' href='#/' offset={-90} spy={true} smooth={true} duration={100}>
+                                        <Link to='projects' href='#/' offset={DESKTOP_BAR_OFFSET} spy={true} smooth={true} duration={100}>
                                             Projects
                                         </Link>
                                     </li>
                                     <li className='contactNavLink underline'>
-                                        <Link to='contact' href='#/' offset={-90} spy={true} smooth={true} duration={100}>
+                                        <Link to='contact' href='#/' offset={DESKTOP_BAR_OFFSET} spy={true} smooth={true} duration={100}>
                                             Contact
                                         </Link>
                                     </li>
@@ -162,7 +165,7 @@ export const Navbar = (props) => {
             </div>
             <div className='navbar-smallscreen'>
                 <div className='navbar-smallscreen-toggle no-highlight'>
-                    <Hamburger size={27} color='var(--color-white)' easing="ease" duration={0.85} toggled={mobileNavbar} onToggle={handleMobileToggle} label={mobileNavbar ? 'Close menu' : 'Open menu'} />
+                    <Hamburger size={27} color='var(--color-on-accent)' easing="ease" duration={0.85} toggled={mobileNavbar} onToggle={handleMobileToggle} label={mobileNavbar ? 'Close menu' : 'Open menu'} />
                 </div>
                 <div className='navbar-smallscreen-overlay hide'>
                     <ul className='navbar-smallscreen-overlay-links p-nav-link-text'>
