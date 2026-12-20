@@ -2,6 +2,7 @@ import React, { useSyncExternalStore } from 'react'
 import Typewriter from 'typewriter-effect';
 import Images from '../Constants/Images';
 import { Parallax } from 'react-parallax';
+import { useGame } from '../Games/GameContext';
 import '../Styles/Home.css';
 
 const isSmallScreen = () => window.matchMedia('(max-width: 768px)').matches;
@@ -39,6 +40,22 @@ export const Home = React.forwardRef((props, refs) => {
     const portrait = useSyncExternalStore(subscribeToPortrait, isPortrait);
     const photoOffset = useSyncExternalStore(subscribeToResize, getPhotoOffset);
     const strength = getParallaxStrength();
+    const { slots } = useGame();
+
+    const typewriter = (
+        <Typewriter
+            options={{
+                strings: ['Graphics Programmer.', 
+                        'Game Developer.',
+                        'Full Stack Developer.'],
+                // thin bar on phones; the block cursor is too heavy at that size
+                cursor: isSmallScreen() ? '|' : ' \u2588',
+                autoStart: true,
+                loop: true,
+                delay: 80
+            }}
+        />
+    );
 
     return (
         <div className='home container' ref={refs}>
@@ -55,26 +72,15 @@ export const Home = React.forwardRef((props, refs) => {
                             objectFit: 'cover'
                         }}>
                 <div className='container-inner home-content'>
-                    <div className='home-description'>
-                        <h1>Hello!</h1>
-                        <div className='home-description-typing-info'>
-                            <span>I'm a&nbsp;</span>
-                            <span>
-                                <Typewriter
-                                    options={{
-                                        strings: ['Graphics Programmer.', 
-                                                'Game Developer.',
-                                                'Full Stack Developer.'],
-                                        // thin bar on phones; the block cursor is too heavy at that size
-                                        cursor: isSmallScreen() ? '|' : ' \u2588',
-                                        autoStart: true,
-                                        loop: true,
-                                        delay: 80
-                                    }}
-                                />
-                            </span>
+                    {slots.Greeting ? <slots.Greeting typewriter={typewriter} /> : (
+                        <div className='home-description'>
+                            <h1>Hello!</h1>
+                            <div className='home-description-typing-info'>
+                                <span>I'm a&nbsp;</span>
+                                <span>{typewriter}</span>
+                            </div>
                         </div>
-                    </div>
+                    )}
                 </div>
             </Parallax>
         </div>

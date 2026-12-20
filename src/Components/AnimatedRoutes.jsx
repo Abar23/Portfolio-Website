@@ -2,6 +2,7 @@ import React, { createRef, lazy, Suspense } from "react";
 import { Routes, Route, useLocation } from 'react-router-dom';
 import { MainPage } from './Components';
 import { Resume } from './Resume';
+import { useGame } from '../Games/GameContext';
 import { AnimatePresence, LazyMotion, domAnimation } from 'framer-motion'
 
 // Rarely visited pages load on demand so the main bundle stays smaller
@@ -14,6 +15,9 @@ const PortalMario = lazy(() => import('./PortalMario').then(m => ({ default: m.P
 const withSuspense = (element) => <Suspense fallback={null}>{element}</Suspense>;
 
 export const AnimatedRoutes = (props) => {
+
+    // Renders again when the game changes, so the new sections get observed
+    useGame();
 
     const references = [];
 

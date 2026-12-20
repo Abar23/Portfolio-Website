@@ -1,5 +1,12 @@
 import React from 'react';
 
+const tagColors = {
+  language: 'background-pastel-teal',
+  graphics: 'background-pastel-purple',
+  library: 'background-pastel-orange',
+  engine: 'background-pastel-red'
+};
+
 function Postcard({ title, description, tags, imageSrc, imageAlt }) {
   return (
     <div className='postcard'>
@@ -13,7 +20,7 @@ function Postcard({ title, description, tags, imageSrc, imageAlt }) {
         <div className='postcard-description-body'>
           <div className='postcard-description-tag-list'>
             {tags.map((tag, index) => (
-              <div key={index} className={`postcard-description-tag ${tag.backgroundColor}`}>
+              <div key={index} className={`postcard-description-tag ${tagColors[tag.kind]}`}>
                 <p>{tag.text}</p>
               </div>
             ))}

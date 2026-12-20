@@ -1,7 +1,14 @@
 import React from 'react'
+import { aboutText } from '../Content/about';
+import { useGame } from '../Games/GameContext';
 import '../Styles/About.css';
 
 export const About = React.forwardRef((props, refs) => {
+    const { slots } = useGame();
+
+    if (slots.About) {
+        return <slots.About ref={refs} />;
+    }
 
     return (
         <div className='about container background-light-black' ref={refs}>
@@ -10,11 +17,7 @@ export const About = React.forwardRef((props, refs) => {
                     <h2>About Me</h2>
                 </div>
                 <div className='contact-description'>
-                    <p>
-                    Hello! My name is Anthony. I am currently an Associate Game Programmer at Heavy Iron Studios, where I develop games using Unreal Engine 5. 
-                    In my spare time, I enjoy exploring 3D modeling software, experimenting with modern graphics APIs, and creating games with both custom and 
-                    commercially available engines.
-                    </p>
+                    <p>{aboutText}</p>
                     <br/>
                 </div>
             </div>

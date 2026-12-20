@@ -1,0 +1,89 @@
+/* The button that starts a random game. Its place is the same in every design. */
+.navbar .game-random {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    cursor: pointer;
+
+    svg {
+        flex-shrink: 0;
+        font-size: 24px;
+    }
+
+    /* Icon only: the links need the room */
+    @media (max-width: 1500px) {
+        span {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+            clip-path: inset(50%);
+        }
+    }
+
+    @media (min-width: 1025px) {
+        align-self: center;
+        margin-left: 18px;
+        padding: 7px 12px 5px;
+    }
+
+    /* Left of the hamburger */
+    @media (max-width: 1024px) {
+        position: absolute;
+        top: calc((var(--navbar-mobile-height) - 42px) / 2);
+        right: 80px;
+        justify-content: center;
+        width: 44px;
+        height: 42px;
+    }
+
+    /* Narrowest phones: room for the name */
+    @media (max-width: 359px) {
+        right: 73px;
+        width: 36px;
+    }
+}
+
+/* As part of the Game Jam design. Each game styles it, and the exit button, itself. */
+[data-layout='gamejam'] .navbar .game-random {
+    border: none;
+    border-bottom: 4px solid var(--color-navy-blue);
+    background: var(--color-light-blue);
+    color: var(--color-black);
+    font: italic 900 14px "Roboto Slab", sans-serif;
+    text-transform: uppercase;
+
+    &:focus-visible {
+        outline-color: var(--color-white);
+    }
+
+    @media (hover: hover) {
+        &:hover {
+            background: #ececec;
+        }
+    }
+}
+
+/* Keeps the links on the right, next to the button */
+/* See NavKey in GameControls.jsx */
+.nav-key {
+    cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+    .nav-key {
+        display: none;
+    }
+}
+
+.navbar-links-container {
+    display: flex;
+    align-items: center;
+    margin-left: auto;
+}
+
+/* ---------- Every game: the mark of a tribute ---------- */
+.game-credit {
+    margin-top: 6px;
+}

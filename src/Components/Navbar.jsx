@@ -6,6 +6,7 @@ import { GrMail } from 'react-icons/gr';
 import { Link } from 'react-scroll';
 import { IoIosPaper } from 'react-icons/io';
 import { Link as RouterLink } from 'react-router-dom';
+import { NavKey, RandomGameButton } from '../Games/GameControls';
 import '../Styles/Navbar.css';
 
 // Desktop top bar height (76px) plus its 5px of borders.
@@ -102,7 +103,8 @@ export const Navbar = (props) => {
                             <p className='navbar-logo-subtext'>Graphics, Game, Full Stack Programmer</p>
                         </div>
                     </RouterLink>
-                    <div>
+                    <div className='navbar-links-container'>
+                        <NavKey side={0} />
                         <ul className='navbar-links p-nav-link-text'>
                             {!props.viewingResume &&
                                 (<>
@@ -160,7 +162,9 @@ export const Navbar = (props) => {
                                 </RouterLink>
                             </li>
                         </ul>
+                        <NavKey side={1} />
                     </div>
+                    <RandomGameButton />
                 </div>
             </div>
             <div className='navbar-smallscreen'>
